@@ -1,7 +1,7 @@
 ---
 title: "Create a Team for your crew in 10 minutes"
 description: "Step-by-step illustrated guide with real Google Cloud & Firebase Console screenshots to set up your own free Team-Pro server."
-order: 1
+order: 9
 category: "Team-Pro"
 draft: false
 ---

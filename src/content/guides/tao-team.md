@@ -1,7 +1,7 @@
 ---
 title: "Tạo Team cho nhóm của bạn trong 10 phút"
 description: "Hướng dẫn từng bước kèm ảnh chụp thật trên Google Cloud & Firebase Console để thiết lập máy chủ riêng miễn phí cho Team-Pro."
-order: 1
+order: 9
 category: "Team-Pro"
 draft: false
 ---
