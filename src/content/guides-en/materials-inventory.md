@@ -8,7 +8,7 @@ draft: false
 
 The **Materials (Inventory)** module keeps every bag of cement, rebar bundle, and tool accounted for across your site warehouse, crews, and accounting team.
 
-![Materials and Site Inventory screen](/images/guides/features/inventory-main.png)
+![Materials and Site Inventory screen](/images/showcase-en/app-inventory.png)
 
 ---
 

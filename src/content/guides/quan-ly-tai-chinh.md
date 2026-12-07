@@ -8,7 +8,7 @@ draft: false
 
 Tính năng **Tài chính** (dành cho gói **Pro / Team-Pro**) giúp chủ thầu theo dõi dòng tiền minh bạch theo đúng thực tế thi công: **tách bạch phần dự toán công trình chính với phần phụ và phát sinh**.
 
-![Màn hình Tổng quan tài chính và bảng Lãi/Lỗ công trình chính](/images/guides/features/finance-overview.png)
+![Màn hình Tổng quan tài chính và bảng Lãi/Lỗ công trình chính](/images/showcase/app-finance.png)
 
 ---
 

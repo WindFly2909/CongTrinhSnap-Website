@@ -8,7 +8,7 @@ draft: false
 
 The **Finance** module (for **Pro / Team-Pro**) tracks real-world construction accounting cleanly: **Main Project P&L is kept completely separate from Sub-projects and Extra Costs**.
 
-![Finance Overview screen with Main Project P&L breakdown](/images/guides/features/finance-overview.png)
+![Finance Overview screen with Main Project P&L breakdown](/images/showcase-en/app-finance.png)
 
 ---
 

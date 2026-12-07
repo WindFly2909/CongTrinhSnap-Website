@@ -8,7 +8,7 @@ draft: false
 
 Mục **Vật tư** giúp quản lý chặt chẽ lượng vật tư vào–ra tại từng công trình, chống thất thoát và đối chiếu rõ ràng giữa Thủ kho, Tổ trưởng, Kế toán và Chủ công trình.
 
-![Màn hình Quản lý Vật tư và tồn kho công trình](/images/guides/features/inventory-main.png)
+![Màn hình Quản lý Vật tư và tồn kho công trình](/images/showcase/app-inventory.png)
 
 ---
 
