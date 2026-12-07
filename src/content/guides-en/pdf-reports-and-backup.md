@@ -1,32 +1,49 @@
 ---
-title: "PDF Reports, Company Branding & .zip Backup"
-description: "Generate branded PDF inspection reports with your company logo, preview pages before sharing, and back up or restore full projects as .zip files."
+title: "PDF Report Center (6 Types), Branding, Direct Print & .zip Backup"
+description: "Build 6 specialized PDF reports using Corporate or Technical Dossier templates with company logo, digital signatures, live zoom preview, direct printing, and .zip backups."
 order: 7
 category: "Reports"
 draft: false
 ---
 
-CongTrinhSnap turns your site photos into clean, client-ready **PDF reports** in seconds and gives you full control over offline `.zip` backups.
+CongTrinhSnap's **Report Center** automatically compiles your field photos, site diary notes, drawing lists, QC inspection results, and warehouse material logs into polished, client-ready **PDF documents** in seconds.
+
+![CongTrinhSnap Report Center displaying all six specialized report types](/images/showcase-en/app-report-center.png)
 
 ---
 
-## 1. Export PDF project reports
+## 1. Six specialized PDF report types
 
-1. Open a project → tap **Reports** (or select multiple photos in the gallery and tap **Export PDF**).
-2. Choose the photos, date range, or work group to include.
-3. Preview every page inside the built-in PDF viewer, then tap **Share** to send via email, messaging apps, or save to your device.
+Open a project → tap **Reports** to choose the exact document you need:
 
-## 2. Company Branding on Reports (Pro / Team)
+1. **Project overview:** Executive summary with key project metadata, figures, cover photo, and progress conclusion.
+2. **Photo report:** Photos organized by date or Work Group with captions (choose **1 / 2 / 4 photos per page** in **A4 Portrait or Landscape**).
+3. **Construction diary:** Daily site notes paired automatically with all photos taken on each day.
+4. **Project dossier:** All-in-one handover file combining photos, construction diary, and drawing register with a structured table of contents.
+5. **Quality Control (QC):** Pass / Fail / Retake statistics alongside paired **original defect vs. retaken proof photos** grouped by crew.
+6. **Material inventory report:** Stock **In–Out–Balance** summary, net issue by crew, and warehouse voucher history.
 
-- Go to **Account → Pro Settings → Report Branding** (or **Team Branding** for Team projects).
-- Enter your **Company name**, **Address**, **Phone number**, and upload your **Company logo**.
-- Every exported PDF report automatically displays your professional branded header.
+## 2. Two layout templates & Company Branding, Signatures and Stamps
 
-## 3. Export & Import `.zip` Backups
+- **Corporate template:** Clean modern cover and accent header tailored for weekly/monthly client updates.
+- **Technical Dossier template:** Formal engineering dossier format featuring official header blocks, drawing title block styling, table of contents, and **3–4 sign-off columns**.
+- **Company Branding, Digital Signature & Stamp (Pro / Team):**
+  - Configure under **Account → Pro Settings → Report Branding** (or *Report setup* right inside Report Center).
+  - Add your **Company name**, **Address**, **Phone**, **Logo**, **Digital signature**, and **Company stamp** to embed them automatically on every generated report.
+- **Save as template (Preset):** Save your favorite date range, layout, and template combination so repeat reports take a single tap.
 
-- **Export `.zip`:** On the Projects list, tap `⋮` on any project card → **Export backup (.zip)** to bundle all photos, videos, drawings, and notes into a single portable archive.
-- **Import `.zip`:** Go to **Account → Settings → Import backup (.zip)** to restore an entire project cleanly onto another device.
+## 3. Live zoom preview, Share & Direct Print
 
-## 4. Scheduled Snapshots (Pro)
+![Multi-page PDF Report Preview with Share, Save, and Direct Print buttons](/images/showcase-en/app-pdf-preview.png)
 
-- Enable **Scheduled Snapshots** under **Pro Settings** to automatically create periodic encrypted backup snapshots of your critical project records.
+- Tap **Create and preview** to inspect every page inside the built-in viewer with smooth pinch-to-zoom and page scrolling.
+- From the action bar at the bottom, you can:
+  - **Share:** Send instantly via email, Zalo, Messenger, Slack, or Teams.
+  - **Save:** Save the PDF directly to device storage.
+  - **Print:** Send straight to a Wi-Fi or system printer with zero extra tools.
+
+## 4. `.zip` Backup / Restore & Scheduled Snapshots
+
+- **Export `.zip`:** On the Projects list, tap `⋮` on a project card → **Export backup (.zip)** to package all photos, videos, drawings, and notes into a portable offline archive.
+- **Import `.zip`:** Go to **Account → Settings → Data & Drive → Import backup (.zip)** to restore an entire project cleanly onto another device.
+- **Scheduled Snapshots (Pro):** Enable **Scheduled Snapshots** under **Pro Settings** to generate periodic encrypted backup snapshots automatically.

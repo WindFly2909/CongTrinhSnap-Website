@@ -1313,7 +1313,7 @@ a.content-card:hover {
   color: var(--ink-secondary);
 }
 
-.prose a {
+.prose a:not(.button) {
   color: var(--blue-600);
   font-weight: 600;
   text-decoration: underline;
@@ -1321,7 +1321,7 @@ a.content-card:hover {
   text-underline-offset: 3px;
 }
 
-.prose a:hover {
+.prose a:not(.button):hover {
   text-decoration-color: var(--blue-600);
 }
 
@@ -1329,7 +1329,10 @@ a.content-card:hover {
   border-radius: 16px;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
-  margin: 22px auto;
+  margin: 24px auto;
+  max-height: 600px;
+  width: auto;
+  max-width: 100%;
 }
 
 .prose code {
@@ -1371,6 +1374,17 @@ a.content-card:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+
+.content-card > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  background: var(--soft);
 }
 
 .content-card h2,

@@ -2,10 +2,38 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
-import { getCollection,render } from "astro:content";
-export async function getStaticPaths(){const posts=await getCollection("blogEn",({data})=>!data.draft);return posts.map(post=>({params:{slug:post.id},props:{post}}));}
-const {post}=Astro.props;const {Content}=await render(post);
+import { getCollection, render } from "astro:content";
+export async function getStaticPaths() {
+  const posts = await getCollection("blogEn", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
 ---
 <BaseLayout lang="en" title={`${post.data.title} | CongTrinhSnap`} description={post.data.description} image={post.data.thumbnail}>
-<SiteHeader/><main id="main"><section class="page-hero"><div class="container"><span class="eyebrow">{post.data.category}</span><h1>{post.data.title}</h1><p>{post.data.description}</p><span class="article-meta">{post.data.date.toLocaleDateString("en-US")}</span></div></section><article class="prose"><Content/></article></main><SiteFooter/>
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="/en">Home</a>
+          <span>/</span>
+          <a href="/en/blog">Blog</a>
+          <span>/</span>
+          <span>{post.data.category}</span>
+        </div>
+        <h1>{post.data.title}</h1>
+        <p>{post.data.description}</p>
+        <span class="article-meta">{post.data.date.toLocaleDateString("en-US")} · {post.data.category}</span>
+      </div>
+    </section>
+    <article class="prose">
+      <Content />
+      <div style="margin-top:42px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <a class="button button-ghost" href="/en/blog">← All blog articles</a>
+        <a class="button" href="/en/guides">Browse user guides</a>
+      </div>
+    </article>
+  </main>
+  <SiteFooter />
 </BaseLayout>

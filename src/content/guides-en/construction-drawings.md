@@ -1,36 +1,53 @@
 ---
-title: "Construction Drawings (PDF, Image, DXF), Pins & Measurements"
-description: "View PDF, image, and CAD DXF drawings on your phone, pin site photos onto plans, mark issues, calibrate scale to measure, and run DXF analysis."
+title: "Construction Drawings (PDF, Image, DXF), Pins, Measurements & Ask AI"
+description: "View multi-page PDFs (including password-protected PDFs), Images, and CAD DXF drawings on mobile, pin site photos, measure distances, run DXF analysis, Ask AI, and convert DWG to DXF."
 order: 3
 category: "Drawings"
 draft: false
 ---
 
-The **Drawings** module puts your entire blueprint set in your pocket so site engineers can inspect plans, pin defect photos, and take measurements right on site.
+The **Drawings** module puts your complete blueprint set in your pocket — smoothly opening multi-page PDFs, high-resolution images, and native **DXF** CAD drawings right on site without paper rolls.
+
+![DXF CAD viewer showing color layers, inspection pin, arrow markup, and bottom toolbar](/images/showcase-en/app-dxf.png)
 
 ---
 
 ## 1. Import and view drawings (PDF, Image, DXF)
 
 1. Open a project → tap **Drawings**.
-2. Tap **+ Add drawing** to import multi-page **PDF** blueprints, **Images** (JPG/PNG), or CAD **DXF** files.
-3. Tap any drawing to open the full-screen viewer with smooth zoom/pan, fast page switching, and automatic Google Drive sync for your team.
+2. Tap **+ Add drawing** to import:
+   - **PDF** blueprints (multi-page navigation and **password-protected PDF support**).
+   - **Images** (high-resolution JPG/PNG plans).
+   - **Native CAD DXF files** rendered directly inside the built-in CAD viewer with no external app required.
+3. Organize blueprints by discipline (*Architecture*, *Structure*, *Electrical*, *Plumbing*, etc.). Drawings and pins are encrypted on-device and synced to Google Drive for your whole team.
 
-## 2. Pin site photos & mark issues (Pin / Cloud)
+## 2. Pin site photos & mark issues (Pin / Cloud / Arrow)
 
-- Select the **Pin** or **Cloud** markup tool and tap the exact spot on the plan.
-- Add a title, description, status (**Open** / **In progress** / **Done**), and attach site photos directly to that location.
-- Tap any numbered pin during site walks or coordination meetings to review photos and progress immediately.
+- Use the bottom toolbar to place **Pins**, **Rectangles**, **Revision Clouds**, **Arrows**, or **Text** directly on the drawing.
+- Give each marker a title, description, status (**Open** / **In progress** / **Done**), and attach on-site photos at that exact spot.
+- Tap **Markers** to filter and jump straight to any punch-list point during site walks or coordination meetings.
+- Supports **Undo / Redo** and **annotated vector PDF export** complete with an issue summary table.
 
 ## 3. Scale calibration & on-plan measurements
 
-1. Select **Measure → Calibrate**:
-   - Draw a reference line along a known dimension on the plan (e.g., a 4,000 mm wall) and enter the real-world value, or select a **print scale** (1:50, 1:100, etc.).
-   - For multi-page PDFs with matching page sizes, you can apply the calibration across all matching pages in one step.
-2. Once calibrated, measure **Distance**, **Polyline length**, and **Area** directly on the drawing.
+1. Tap **Measure → Calibrate**:
+   - Draw a reference segment over a known dimension on the plan (e.g., a 4,000 mm wall) and enter the real-world measurement, or select a **print scale** (1:50, 1:100, etc.).
+   - For multi-page PDFs with matching page sizes, apply your calibration across all matching pages in one step.
+2. Once calibrated, measure **Distance**, **Polyline length**, and **Area** directly on the blueprint.
 
 ## 4. Advanced CAD (DXF) tools
 
-- **Layer toggle:** Hide unnecessary layers (grids, furniture, hatches) to focus on MEP or structural lines.
-- **Text search:** Locate room names, equipment tags, or grid labels instantly.
-- **DXF Analysis (Pro):** Automatically **count Blocks/devices**, **sum cable/pipe lengths per Layer**, and export a consolidated PDF report with your issue pins.
+- **Layer toggle:** Hide cluttered layers (grids, furniture, hatches) to focus cleanly on MEP runs or structural details.
+- **Dark / Light canvas toggle:** Switch between classic AutoCAD dark mode and high-contrast light mode for bright outdoor sunlight.
+- **Text search:** Find room names, equipment tags, or column grids and zoom directly to matches.
+- **DXF Analysis (Pro):** Automatically **count Blocks/devices** and **sum cable/pipe lengths by Layer** as reference take-off figures (always verify against official construction schedules before ordering materials).
+
+## 5. Ask AI about the current drawing region
+
+- Need help interpreting a technical symbol, structural callout, or dense legend? Zoom into the exact area of interest and open **`⋮` → Ask AI about drawing**.
+- After your explicit confirmation, CongTrinhSnap prepares a crisp snapshot of the current viewport and hands it directly to the **ChatGPT** app on your device using **your own ChatGPT account**. CongTrinhSnap does not call any backend AI API or retain your AI conversation.
+
+## 6. Local DWG to DXF conversion
+
+- If you receive `.dwg` files from consultants, use the **Convert DWG to DXF** shortcut in Drawings (or configure your preferred viewer under **Settings → App → Drawing viewer app**).
+- It opens an open-source browser converter that processes your DWG file **locally inside your browser without uploading files to external servers**, ready to import into CongTrinhSnap as `.dxf`.

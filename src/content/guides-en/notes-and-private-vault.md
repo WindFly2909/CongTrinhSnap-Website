@@ -1,36 +1,40 @@
 ---
-title: "Project Notes & Private Encrypted Vault"
-description: "Share daily site logs with your team or write Private Notes protected by PIN lock and end-to-end encryption."
+title: "Project Notes, Zero-Knowledge Private Vault & Multi-Layer Security"
+description: "Keep shared daily site logs for your crew, protect Private Notes with PIN lock and Argon2id + AES-256-GCM encryption, and enable delete PIN protection."
 order: 4
 category: "Notes"
 draft: false
 ---
 
-CongTrinhSnap separates **Shared Notes** (visible to all project members) from **Private Notes** (visible only to you, protected by PIN and on-device encryption).
+CongTrinhSnap cleanly separates **Shared Notes** (synced with everyone on the project) from **Private Notes** (visible only to you, protected by PIN and Zero-Knowledge encryption), alongside app-wide delete protection in **Settings → Security**.
+
+![Security settings screen inside grouped 3x2 Settings showing PIN for deleting and Account deletion](/images/showcase-en/app-security.png)
 
 ---
 
 ## 1. Shared project notes
 
 1. Open a project → tap **Notes → + Add note**.
-2. Enter a title and content (daily logs, punch lists, crew instructions) and keep visibility set to **All members**.
-3. Tap **Save** to sync automatically with everyone in the project.
-4. **Smart conflict detection:** If someone else edited the same note while you were writing, the app lets you **Overwrite**, **Save as a copy**, or **Load the latest version** so nothing is lost.
+2. Enter a title and content (daily site logs, punch lists, crew instructions, material checklists) and keep visibility set to **All members**.
+3. Tap **Save** to sync in real time with all project teammates and make entries available in **Construction Diary PDF Reports**.
+4. **Smart conflict detection:** If a teammate updates the same note while you are editing, CongTrinhSnap alerts you and lets you **Overwrite**, **Save as a copy**, or **Load the latest version** so nothing is ever lost.
 
 ## 2. Private Notes ("Only me")
 
-- While signed in with Google, switch the visibility chip to **Only me**.
-- Ideal for internal unit rates, client negotiation notes, or sensitive reminders that teammates should not see.
-- You can move your own notes between Shared and Private at any time.
+- While signed in with Google, switch note visibility to **Only me**.
+- Ideal for internal unit rates, client negotiation details, cash-flow reminders, or confidential memos that teammates should not see.
+- You can move your own notes between *Shared* and *Private* anytime.
 
-## 3. PIN Lock & End-to-End Sealed Vault
+## 3. PIN Lock & Zero-Knowledge Sealed Vault (CSNV)
 
-- Open **Account → Settings → Private Notes Security** to enable:
-  - **PIN Lock (4–6 digits):** Requires your PIN whenever opening private notes.
-  - **End-to-End Sealed Vault:** Encrypts your private notes on-device before cloud sync so nobody — not even server administrators — can read them.
-- **Recovery Code:** When enabling Sealed Vault, save your **Recovery Code** (as an image/PDF or on paper) so you can unlock your notes if you switch devices or forget your passphrase.
+- Open Private Notes security settings to turn on:
+  - **PIN Lock (4–6 digits):** Requires your PIN every time you open your private notes area.
+  - **End-to-End Sealed Vault (Argon2id + AES-256-GCM):** Derives keys locally with **Argon2id** and encrypts every private note with **AES-256-GCM** before syncing. Nobody — not even server administrators or DoS Studio — can decrypt your vault.
+- **Save your Recovery Code:** Immediately back up your **Recovery Code** (export as image/PDF or write it on paper) when sealing your vault. Because of Zero-Knowledge encryption, forgotten passphrases cannot be reset without your Recovery Code.
 
-## 4. Automatic privacy protection
+## 4. Automatic privacy protection, Delete PIN & OS-native credential security
 
-- While viewing or composing a **Private Note**, the app automatically **blocks screenshots (`FLAG_SECURE`)** and **hides content from the Recent Apps switcher**.
-- Leaving the app in the background beyond your configured timeout **auto-locks** your private notes.
+- **Screenshot blocking:** While viewing or editing **Private Notes**, the app automatically blocks screenshots (`FLAG_SECURE`) and hides content from the Recent Apps switcher.
+- **Auto-lock timeout:** Switching away from the app beyond your configured timeout automatically re-locks private notes.
+- **PIN for deleting:** Go to **Account → Settings → Security → PIN for deleting** to set a 4–6 digit PIN required before deleting projects or critical records.
+- **Platform-native credential protection:** Sign-in tokens and security keys are protected by each operating system's native vault (**Android Keystore**, **Windows DPAPI** `CryptProtectData`, and **Apple Keychain**).

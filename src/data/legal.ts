@@ -8,7 +8,7 @@ export const legal = {
   brandName: "DoS Studio",
   developerDisplayName: "DoS Studio",
   supportEmail: "snapcongtrinh1990@gmail.com",
-  effectiveDate: "10/11/2026",
+  effectiveDate: "07/12/2026",
   siteUrl: "https://congtrinhsnap.pages.dev",
   deletionInitialResponseWorkingDays: 2,
   deletionExecutionDays: 20,
