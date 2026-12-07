@@ -2,10 +2,37 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import { getCollection,render } from "astro:content";
-export async function getStaticPaths(){const guides=await getCollection("guides",({data})=>!data.draft);return guides.map(guide=>({params:{slug:guide.id},props:{guide}}));}
-const {guide}=Astro.props; const {Content}=await render(guide);
+import { getCollection, render } from "astro:content";
+export async function getStaticPaths() {
+  const guides = await getCollection("guides", ({ data }) => !data.draft);
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const { Content } = await render(guide);
 ---
-<BaseLayout title={`${guide.data.title} | CongTrinhSnap`} description={guide.data.description}>
-<SiteHeader /><main id="main"><section class="page-hero"><div class="container"><span class="eyebrow">{guide.data.category}</span><h1>{guide.data.title}</h1><p>{guide.data.description}</p></div></section><article class="prose"><Content /></article></main><SiteFooter />
+<BaseLayout lang="vi" title={`${guide.data.title} | CongTrinhSnap`} description={guide.data.description}>
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="/">Trang chủ</a>
+          <span>/</span>
+          <a href="/guides">Hướng dẫn</a>
+          <span>/</span>
+          <span>{guide.data.category}</span>
+        </div>
+        <h1>{guide.data.title}</h1>
+        <p>{guide.data.description}</p>
+      </div>
+    </section>
+    <article class="prose">
+      <Content />
+      <div style="margin-top:42px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <a class="button button-ghost" href="/guides">← Tất cả bài hướng dẫn</a>
+        <a class="button" href="/download">Tải ứng dụng CongTrinhSnap</a>
+      </div>
+    </article>
+  </main>
+  <SiteFooter />
 </BaseLayout>

@@ -4,14 +4,67 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { legal } from "../data/legal";
 ---
-<BaseLayout title="Điều khoản sử dụng | CongTrinhSnap" description="Thông tin về thời điểm công bố điều khoản sử dụng CongTrinhSnap.">
-<SiteHeader />
-<main id="main">
-<section class="page-hero"><div class="container"><span class="eyebrow">Pháp lý</span><h1>Điều khoản sử dụng</h1></div></section>
-<article class="prose">
-<p>Điều khoản sử dụng sẽ được công bố trước khi ứng dụng phát hành.</p>
-<p>Liên hệ: <a href={"mailto:" + legal.supportEmail}>{legal.supportEmail}</a></p>
-</article>
-</main>
-<SiteFooter />
+<BaseLayout
+  lang="vi"
+  title="Điều khoản sử dụng | CongTrinhSnap"
+  description="Điều khoản sử dụng ứng dụng CongTrinhSnap trên Android, Windows và iOS."
+>
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-dark">Pháp lý</span>
+        <h1>Điều khoản sử dụng</h1>
+        <p>Áp dụng cho ứng dụng {legal.appName} ({legal.packageName}) trên Android, Windows (MSIX) và iOS · Hiệu lực từ {legal.effectiveDate}.</p>
+      </div>
+    </section>
+
+    <article class="prose">
+      <p>
+        Khi tải xuống, cài đặt hoặc sử dụng ứng dụng <strong>{legal.appName}</strong> do <strong>{legal.legalName}</strong> vận hành dưới thương hiệu <strong>{legal.brandName}</strong>, bạn đồng ý tuân thủ các điều khoản dưới đây.
+      </p>
+
+      <h2>1. Phạm vi dịch vụ & Đa nền tảng</h2>
+      <p>
+        CongTrinhSnap cung cấp công cụ tổ chức công trình, lưu trữ ảnh/video hiện trường, xem &amp; chú thích bản vẽ (PDF, ảnh, DXF), xuất báo cáo PDF, quản lý vật tư kho, tài chính công trình và cộng tác nhóm trên <strong>Android</strong>, <strong>Windows Desktop (MSIX)</strong> và <strong>iOS</strong>.
+      </p>
+
+      <h2>2. Tài khoản, Quyền lợi Pro & Giới hạn thiết bị</h2>
+      <ul>
+        <li><strong>Gói Free &amp; Token:</strong> Người dùng miễn phí có thể tạo tối đa 10 công trình tự sở hữu và sử dụng Token (tích lũy qua quảng cáo thưởng) để mở rộng hạn mức hoặc dùng thử tính năng Pro theo chính sách hiển thị trong ứng dụng.</li>
+        <li><strong>Gói Pro đa nền tảng:</strong> Mỗi gói thuê bao hoặc quyền Pro cá nhân áp dụng cho tối đa <strong>2 thiết bị hoạt động đồng thời</strong> trên các nền tảng Android, Windows và iOS của cùng một tài khoản đăng nhập.</li>
+        <li><strong>Thanh toán &amp; Hoàn tiền:</strong> Mọi giao dịch mua gói thuê bao được xử lý trực tiếp qua Google Play, Microsoft Store hoặc App Store. Việc hủy gia hạn và yêu cầu hoàn tiền tuân theo chính sách của kho ứng dụng tương ứng.</li>
+      </ul>
+
+      <h2>3. Mô hình Team-Pro trên Firebase riêng</h2>
+      <p>
+        Với gói <strong>Team-Pro</strong> (5, 15 hoặc 30 chỗ ngồi), chủ sở hữu Team tự tạo và vận hành dự án Firebase (gói Spark hoặc nâng cấp riêng theo nhu cầu) của đơn vị mình. <strong>{legal.brandName}</strong> cung cấp phần mềm ứng dụng, quy tắc bảo mật mẫu và cơ chế kết nối; chúng tôi không lưu trữ thay hay chịu trách nhiệm về hạn mức, cấu hình hoặc quyền truy cập bên trong dự án Firebase riêng của doanh nghiệp.
+      </p>
+
+      <h2>4. Chủ quyền dữ liệu, Mã hóa & Két ghi chú riêng tư</h2>
+      <ul>
+        <li>Ảnh, video và bản vẽ đồng bộ được mã hóa phía thiết bị (AES-256-GCM / định dạng <code>CTS1</code>) và lưu trực tiếp trên Google Drive của người dùng (chỉ dùng quyền phạm vi hẹp <code>drive.file</code>).</li>
+        <li><strong>Két ghi chú riêng tư (Zero-Knowledge / CSNV):</strong> Sử dụng mã hóa Argon2id + AES-256-GCM. Bạn tự chịu trách nhiệm lưu giữ mật khẩu và mã khôi phục; {legal.brandName} không có khả năng giải mã hoặc khôi phục nội dung nếu bạn làm mất cả hai.</li>
+        <li>Bạn chịu trách nhiệm sao lưu định kỳ và đảm bảo quyền hợp pháp đối với hình ảnh, bản vẽ, tài liệu tải lên hoặc chia sẻ với thành viên khác.</li>
+      </ul>
+
+      <h2>5. Lưu ý miễn trừ về Phân tích bản vẽ & Hỏi AI</h2>
+      <p>
+        Các số liệu sinh ra từ tính năng <strong>Phân tích bản vẽ CAD</strong> (đếm block, tổng chiều dài theo layer, đo đạc trên màn hình) và nội dung phản hồi từ công cụ <strong>Hỏi AI</strong> bên ngoài chỉ mang tính <strong>tham khảo hỗ trợ kỹ thuật</strong>. Kỹ sư và nhà thầu phải tự kiểm tra đối chiếu với hồ sơ thiết kế gốc đã phê duyệt trước khi đặt hàng vật tư, lập dự toán hoặc triển khai thi công thực tế.
+      </p>
+
+      <h2>6. Sử dụng hợp pháp & Chấm dứt</h2>
+      <p>
+        Bạn cam kết không can thiệp trái phép vào hệ thống cấp quyền, không lạm dụng hạn mức máy chủ, không phát tán phần mềm giả mạo hoặc sử dụng ứng dụng cho mục đích vi phạm pháp luật. Bạn có thể tự xóa tài khoản bất cứ lúc nào trong ứng dụng (<em>Tài khoản → Cài đặt → Bảo mật → Xóa tài khoản</em>) hoặc qua trang <a href="/delete-account">/delete-account</a>.
+      </p>
+
+      <h2>7. Liên hệ</h2>
+      <p>
+        Đơn vị vận hành: <strong>{legal.legalName}</strong> ({legal.brandName})<br />
+        Địa chỉ: {legal.legalAddress}<br />
+        Email hỗ trợ: <a href={"mailto:" + legal.supportEmail}>{legal.supportEmail}</a>
+      </p>
+    </article>
+  </main>
+  <SiteFooter />
 </BaseLayout>

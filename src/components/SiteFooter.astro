@@ -9,11 +9,45 @@ const isEnglish = Astro.url.pathname === "/en" || Astro.url.pathname.startsWith(
         <img src="/images/logo-mark.svg" alt="" width="40" height="40" />
         <span>CongTrinh<span class="brand-accent">Snap</span></span>
       </a>
-      <p class="muted footer-intro">{isEnglish ? "Keep construction photos, documents and project progress organized in one place." : "Quản lý công trình gọn gàng hơn. Lưu giữ hình ảnh, hồ sơ và tiến độ trong một nơi."}</p>
+      <p class="footer-intro">
+        {isEnglish
+          ? "All-in-one construction field management: GPS-stamped photos, PDF/DXF drawings, automated PDF reports, materials warehouse, project finance, and encrypted team collaboration."
+          : "Nền tảng quản lý công trình toàn diện: ảnh hiện trường đóng dấu GPS, bản vẽ PDF/DXF tích hợp AI, báo cáo PDF tự động, vật tư kho, tài chính và cộng tác nhóm mã hóa."}
+      </p>
+      <div class="hero-platforms" style="margin-top:8px">
+        <span class="platform-chip">Android</span>
+        <span class="platform-chip">Windows MSIX</span>
+        <span class="platform-chip">iOS</span>
+      </div>
     </div>
-    <div><strong>{isEnglish ? "Product" : "Sản phẩm"}</strong><a href={isEnglish ? "/en/features" : "/features"}>{isEnglish ? "Features" : "Tính năng"}</a><a href={isEnglish ? "/en/pricing" : "/pricing"}>Free & Pro</a><a href={isEnglish ? "/en/download" : "/download"}>{isEnglish ? "Get the app" : "Tải ứng dụng"}</a></div>
-    <div><strong>{isEnglish ? "Explore" : "Khám phá"}</strong><a href={isEnglish ? "/en/guides" : "/guides"}>{isEnglish ? "User guides" : "Hướng dẫn"}</a><a href={isEnglish ? "/en/blog" : "/blog"}>Blog</a><a href={isEnglish ? "/en/support" : "/support"}>{isEnglish ? "Support" : "Hỗ trợ"}</a></div>
-    <div><strong>{isEnglish ? "Legal" : "Thông tin"}</strong><a href="/app-privacy">{isEnglish ? "App privacy policy" : "Quyền riêng tư ứng dụng"}</a><a href={isEnglish ? "/en/delete-account" : "/delete-account"}>{isEnglish ? "Delete account" : "Xóa tài khoản"}</a><a href={isEnglish ? "/en/support" : "/support"}>{isEnglish ? "Support" : "Hỗ trợ"}</a><a href={"mailto:" + legal.supportEmail}>{legal.supportEmail}</a></div>
+
+    <div>
+      <strong>{isEnglish ? "Product" : "Sản phẩm"}</strong>
+      <a href={isEnglish ? "/en/features" : "/features"}>{isEnglish ? "All features" : "Tất cả tính năng"}</a>
+      <a href={isEnglish ? "/en/pricing" : "/pricing"}>{isEnglish ? "Free, Pro & Team-Pro" : "Gói Free, Pro & Team-Pro"}</a>
+      <a href={isEnglish ? "/en/download" : "/download"}>{isEnglish ? "Download app" : "Tải ứng dụng"}</a>
+      <a href={isEnglish ? "/en/guides/create-a-team" : "/guides/tao-team"}>{isEnglish ? "Team-Pro setup" : "Hướng dẫn tạo Team"}</a>
+    </div>
+
+    <div>
+      <strong>{isEnglish ? "Resources" : "Tài nguyên"}</strong>
+      <a href={isEnglish ? "/en/guides" : "/guides"}>{isEnglish ? "User guides" : "Hướng dẫn sử dụng"}</a>
+      <a href={isEnglish ? "/en/blog" : "/blog"}>Blog</a>
+      <a href={isEnglish ? "/en/support" : "/support"}>{isEnglish ? "Help & FAQ" : "Hỗ trợ & FAQ"}</a>
+      <a href={"mailto:" + legal.supportEmail}>{legal.supportEmail}</a>
+    </div>
+
+    <div>
+      <strong>{isEnglish ? "Legal & Privacy" : "Pháp lý & Riêng tư"}</strong>
+      <a href="/app-privacy">{isEnglish ? "App Privacy Policy" : "Quyền riêng tư ứng dụng"}</a>
+      <a href={isEnglish ? "/en/privacy" : "/privacy"}>{isEnglish ? "Website Privacy" : "Quyền riêng tư website"}</a>
+      <a href={isEnglish ? "/en/terms" : "/terms"}>{isEnglish ? "Terms of Use" : "Điều khoản sử dụng"}</a>
+      <a href={isEnglish ? "/en/delete-account" : "/delete-account"}>{isEnglish ? "Delete account" : "Xóa tài khoản"}</a>
+    </div>
   </div>
-  <div class="container footer-bottom"><span>© 2026 {legal.legalName}</span><span>Manage Projects. Capture Progress. Stay Organized.</span></div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 {legal.legalName} ({legal.brandName})</span>
+    <span>Manage Projects. Capture Progress. Stay Organized.</span>
+  </div>
 </footer>

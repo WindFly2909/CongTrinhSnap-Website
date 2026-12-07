@@ -1,0 +1,146 @@
+---
+import { COMPARE_VI, COMPARE_EN } from "../data/siteContent";
+
+interface Props {
+  lang: "vi" | "en";
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const prefix = en ? "/en" : "";
+const rows = en ? COMPARE_EN : COMPARE_VI;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow-dark">{en ? "Plans & Team-Pro" : "Lựa chọn gói sử dụng"}</span>
+    <h1>{en ? "Flexible plans for solo engineers & construction firms" : "Linh hoạt từ kỹ sư cá nhân đến doanh nghiệp xây dựng"}</h1>
+    <p>
+      {en
+        ? "Start free with 10 projects and earn Tokens whenever you need extra flexibility, or upgrade to Pro / Team-Pro for unlimited scale."
+        : "Bắt đầu hoàn toàn miễn phí với 10 công trình, dùng Token mở khóa linh hoạt khi cần, hoặc chọn Pro và Team-Pro để mở toàn bộ sức mạnh."}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="price-grid-3">
+      <article class="price-card" data-reveal>
+        <span class="eyebrow">{en ? "Start Free" : "Khởi đầu miễn phí"}</span>
+        <h2>Free + Token</h2>
+        <p class="muted">
+          {en
+            ? "Full core jobsite workflow at zero cost, with rewarded Tokens to unlock extra projects, 1-time Pro PDF exports, or a 24h Pro trial."
+            : "Trải nghiệm trọn vẹn tính năng cốt lõi miễn phí; linh hoạt đổi Token nhận thêm công trình, xuất PDF Pro 1 lần hoặc dùng thử Pro 24 giờ."}
+        </p>
+        <ul>
+          <li>{en ? "Up to 10 self-created projects (+ expand with Tokens)" : "Tối đa 10 công trình tự tạo (+ mở thêm bằng Token)"}</li>
+          <li>{en ? "GPS photos, videos, notes, materials & project finance" : "Ảnh đóng dấu GPS, video, ghi chú, vật tư & tài chính"}</li>
+          <li>{en ? "PDF & DXF CAD viewer (up to 20 pins/drawing)" : "Xem bản vẽ PDF & DXF CAD (tối đa 20 ghim/bản vẽ)"}</li>
+          <li>{en ? "Encrypted sync via your own Google Drive" : "Đồng bộ mã hóa qua Google Drive của chính bạn"}</li>
+          <li>{en ? "Custom header cover photo (2 Tokens/change, reset free)" : "Đổi ảnh bìa đầu trang (2 Token/lần, khôi phục miễn phí)"}</li>
+        </ul>
+        <a class="button button-ghost" href={`${prefix}/download`}>{en ? "Start Free" : "Bắt đầu miễn phí"}</a>
+      </article>
+
+      <article class="price-card featured" data-reveal data-delay="1">
+        <span class="eyebrow eyebrow-amber">{en ? "Most Popular" : "Phổ biến nhất"}</span>
+        <h2>Pro</h2>
+        <p class="muted">
+          {en
+            ? "Built for site managers, supervisors, and contractors handling many concurrent projects without limits or ads."
+            : "Dành cho kỹ sư giám sát và chủ thầu quản lý nhiều công trình song song, không quảng cáo và không giới hạn."}
+        </p>
+        <ul>
+          <li>{en ? "Unlimited projects & unlimited drawing pins" : "Không giới hạn số công trình và số ghim bản vẽ"}</li>
+          <li>{en ? "Full CAD analysis (layers, block count, lengths) & Ask AI" : "Phân tích CAD (layer, đếm block, đo) & Hỏi AI bản vẽ"}</li>
+          <li>{en ? "Unlimited PDF reports with custom logo, signature & stamp" : "Xuất PDF không giới hạn kèm logo, chữ ký & con dấu riêng"}</li>
+          <li>{en ? "Scheduled backup snapshots & ad-free experience" : "Snapshot sao lưu định kỳ & loại bỏ hoàn toàn quảng cáo"}</li>
+          <li>{en ? "Sync up to 2 simultaneous devices (Android / Windows / iOS)" : "Dùng song song tối đa 2 thiết bị (Android / Windows / iOS)"}</li>
+        </ul>
+        <a class="button" href={`${prefix}/download`}>{en ? "Upgrade inside the app" : "Nâng cấp trong ứng dụng"}</a>
+      </article>
+
+      <article class="price-card team-card" data-reveal data-delay="2">
+        <span class="eyebrow eyebrow-dark">{en ? "Enterprise & Teams" : "Đội nhóm & Doanh nghiệp"}</span>
+        <h2>Team-Pro</h2>
+        <p class="muted">
+          {en
+            ? "Run your company's projects on your own Firebase Spark backend with 5, 15, or 30 seats and unified company branding."
+            : "Vận hành công trình trên dự án Firebase Spark riêng của công ty với gói 5, 15 hoặc 30 chỗ ngồi và bộ thương hiệu báo cáo dùng chung."}
+        </p>
+        <ul>
+          <li>{en ? "All members get Pro-tier reporting & ad-free Team projects" : "Mọi thành viên trong công trình Team dùng mức Pro, không quảng cáo"}</li>
+          <li>{en ? "100% data ownership on your company's Firebase project" : "Chủ quyền dữ liệu 100% trên dự án Firebase riêng của công ty"}</li>
+          <li>{en ? "Shared company branding: logo, 9 fields, signature & stamp" : "Thương hiệu công ty dùng chung: logo, 9 trường, chữ ký & dấu"}</li>
+          <li>{en ? "Team-wide archive schedule, Admin roles & WorkGroups QC" : "Lịch lưu trữ chung, phân quyền Quản trị & Nhóm thi công QC"}</li>
+          <li>{en ? "Guided step-by-step setup right inside the app" : "Hướng dẫn thiết lập từng bước có hình ảnh ngay trong ứng dụng"}</li>
+        </ul>
+        <a class="button button-accent" href={`${prefix}/guides/${en ? "create-a-team" : "tao-team"}`}>
+          {en ? "View Team-Pro setup guide" : "Xem hướng dẫn tạo Team"}
+        </a>
+      </article>
+    </div>
+
+    <!-- Token Exchange Explainer -->
+    <div class="content-card" style="margin-top:28px;background:var(--soft-blue);border-color:var(--blue-100)" data-reveal>
+      <div class="split" style="gap:24px">
+        <div>
+          <span class="eyebrow">{en ? "Flexible Token System" : "Cơ chế Token linh hoạt"}</span>
+          <h3 style="margin:10px 0 6px;font-size:1.25rem;color:var(--navy-950)">
+            {en ? "Need a Pro feature occasionally without subscribing?" : "Chỉ thỉnh thoảng cần tính năng Pro mà chưa muốn đăng ký gói?"}
+          </h3>
+          <p class="muted" style="margin:0">
+            {en
+              ? "Free users can earn Tokens by watching short rewarded videos and exchange them for extra project slots, a 1-time Pro PDF export, a 24-hour Pro trial, or custom header cover photos."
+              : "Người dùng Free có thể xem video thưởng ngắn để tích lũy Token và đổi lấy lượt mở thêm công trình, 1 lần xuất PDF bản Pro, dùng thử Pro 24 giờ hoặc đổi ảnh bìa đầu trang."}
+          </p>
+        </div>
+        <div class="feature-tags" style="margin:0;align-content:center">
+          <span class="mini-tag">{en ? "+ Extra project slot" : "+ Thêm công trình"}</span>
+          <span class="mini-tag">{en ? "1× Pro PDF export" : "1 lượt PDF bản Pro"}</span>
+          <span class="mini-tag">{en ? "24h Pro trial" : "Dùng thử Pro 24h"}</span>
+          <span class="mini-tag">{en ? "Custom cover (2 Tokens)" : "Đổi ảnh bìa (2 Token)"}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <span class="eyebrow">{en ? "Side-by-side" : "Đối chiếu chi tiết"}</span>
+      <h2>{en ? "Feature comparison" : "Bảng so sánh quyền lợi"}</h2>
+    </div>
+
+    <div class="table-wrap" data-reveal>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>{en ? "Capability" : "Tính năng / Hạn mức"}</th>
+            <th>Free + Token</th>
+            <th class="col-pro">Pro</th>
+            <th>Team-Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td><strong>{r.feature}</strong></td>
+              <td>{r.free}</td>
+              <td class="col-pro">{r.pro}</td>
+              <td>{r.team}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="muted" style="text-align:center;margin-top:24px;font-size:0.88rem">
+      {en
+        ? "Exact subscription prices, localized currency, and trial offers are displayed directly by Google Play / App Store / Microsoft Store inside the app before confirmation. This website does not publish unverified prices."
+        : "Mức giá cụ thể theo tiền tệ địa phương và ưu đãi dùng thử (nếu có) được hiển thị trực tiếp từ Google Play / App Store / Microsoft Store ngay trong ứng dụng trước khi bạn xác nhận. Website không tự công bố mức giá chưa xác nhận."}
+    </p>
+  </div>
+</section>

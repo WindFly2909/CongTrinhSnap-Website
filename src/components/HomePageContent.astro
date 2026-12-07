@@ -1,0 +1,394 @@
+---
+import Icon from "./Icon.astro";
+import { SHOWCASE_VI, SHOWCASE_EN, MODULES_VI, MODULES_EN } from "../data/siteContent";
+
+interface Props {
+  lang: "vi" | "en";
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const prefix = en ? "/en" : "";
+const showcase = en ? SHOWCASE_EN : SHOWCASE_VI;
+const modules = en ? MODULES_EN : MODULES_VI;
+
+const stats = en
+  ? [
+      ["9+", "Core field-to-office modules"],
+      ["6 PDF", "Automated report templates"],
+      ["AES-256", "Client-side Drive & Vault encryption"],
+      ["3 OS", "Android · Windows MSIX · iOS"],
+    ]
+  : [
+      ["9+", "Phân hệ từ hiện trường đến văn phòng"],
+      ["6 mẫu PDF", "Báo cáo tự động chuẩn hồ sơ"],
+      ["AES-256", "Mã hóa Drive & Két ghi chú riêng"],
+      ["3 nền tảng", "Android · Windows MSIX · iOS"],
+    ];
+
+const security = en
+  ? [
+      {
+        icon: "cloud" as const,
+        title: "Your Google Drive, your data (CTS1)",
+        desc: "Every shared photo, video, and drawing is encrypted client-side with AES-256-GCM before upload, using only the narrow drive.file scope — CongTrinhSnap cannot read unrelated Drive files.",
+      },
+      {
+        icon: "lock" as const,
+        title: "Zero-Knowledge Private Vault (CSNV)",
+        desc: "Sensitive project notes are locked with Argon2id key derivation + AES-256-GCM. Neither DoS Studio nor any server can decrypt your private vault or reset your recovery code.",
+      },
+      {
+        icon: "building" as const,
+        title: "Team-Pro on your company's Firebase",
+        desc: "Enterprise teams run Team-Pro directly on their own Firebase Spark project — keeping full ownership of team projects, members, and branding.",
+      },
+      {
+        icon: "shield" as const,
+        title: "Offline-First + Delete PIN & 7-Day Trash",
+        desc: "Works smoothly with zero internet on construction sites via local SQLite, guarded by anti-brute-force delete PIN, 7-day Trash bin, and ZIP/Drive restore.",
+      },
+    ]
+  : [
+      {
+        icon: "cloud" as const,
+        title: "Google Drive của bạn, dữ liệu của bạn (CTS1)",
+        desc: "Mọi ảnh, video và bản vẽ chia sẻ đều được mã hóa AES-256-GCM ngay trên máy trước khi tải lên Drive của chính bạn (chỉ dùng quyền drive.file — app không thể đọc tệp khác).",
+      },
+      {
+        icon: "lock" as const,
+        title: "Két ghi chú riêng tư Zero-Knowledge (CSNV)",
+        desc: "Ghi chú nhạy cảm được bảo vệ bằng Argon2id + AES-256-GCM kèm mã khôi phục. Cả DoS Studio lẫn máy chủ đều không thể đọc hay giải mã nội dung két của bạn.",
+      },
+      {
+        icon: "building" as const,
+        title: "Team-Pro vận hành trên Firebase riêng",
+        desc: "Doanh nghiệp và tổ đội có thể kết nối dự án Firebase Spark riêng để làm chủ 100% dữ liệu công trình, thành viên và bộ thương hiệu báo cáo dùng chung.",
+      },
+      {
+        icon: "shield" as const,
+        title: "Chạy mượt khi mất mạng + PIN xóa & Thùng rác 7 ngày",
+        desc: "Lưu cục bộ SQLite ngay tại công trường không có sóng, bảo vệ xóa bằng mã PIN chống dò, Thùng rác 7 ngày và khôi phục trọn vẹn từ .zip hoặc Google Drive.",
+      },
+    ];
+
+const steps = en
+  ? [
+      ["01", "Capture & pin on site", "Take GPS-stamped photos, record videos, annotate defects on PDF/DXF blueprints, and log daily warehouse vouchers — even offline."],
+      ["02", "Sync & coordinate crews", "Invite teammates via email or QR into WorkGroups, review QC ratings (Pass/Fail/Retake), and track real-time material costs & profit."],
+      ["03", "Export polished dossiers", "Generate Corporate or Technical PDF reports with your logo, signature, and stamp — preview, print, or share with investors in seconds."],
+    ]
+  : [
+      ["01", "Ghi nhận & đánh dấu tại hiện trường", "Chụp ảnh đóng dấu GPS, quay video, ghim lỗi trực tiếp trên bản vẽ PDF/DXF và lập phiếu nhập/cấp vật tư ngay cả khi không có mạng."],
+      ["02", "Đồng bộ nhóm & kiểm soát QC", "Mời kỹ sư/đội thầu bằng Email hoặc mã QR vào đúng Nhóm thi công, chấm QC Đạt/Lỗi và theo dõi chi phí – lợi nhuận theo thời gian thực."],
+      ["03", "Xuất hồ sơ PDF chuyên nghiệp", "Chọn 1 trong 6 loại báo cáo, gắn logo, chữ ký, con dấu công ty rồi xem trước, in trực tiếp hoặc gửi chủ đầu tư chỉ trong vài giây."],
+    ];
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div data-reveal="left">
+      <span class="eyebrow eyebrow-dark">
+        <span class="pill-dot"></span>
+        {en ? "All-in-One Construction Management" : "Nền tảng quản lý công trình toàn diện"}
+      </span>
+      <h1>
+        {en ? (
+          <>From jobsite capture to <span class="text-gradient">investor-ready dossiers.</span></>
+        ) : (
+          <>Quản lý công trình gọn gàng từ <span class="text-gradient">hiện trường đến bàn giao.</span></>
+        )}
+      </h1>
+      <p class="hero-copy">
+        {en
+          ? "Organize GPS-stamped site photos, native PDF & DXF CAD drawings with Ask AI, 6 automated PDF report templates, jobsite warehouse inventory, project finance, and encrypted team collaboration."
+          : "Tập hợp ảnh hiện trường đóng dấu GPS, trình xem bản vẽ PDF/DXF tích hợp Hỏi AI, 6 mẫu báo cáo PDF tự động, kho vật tư, tài chính công trình và cộng tác nhóm mã hóa trong một ứng dụng duy nhất."}
+      </p>
+      <div class="hero-actions">
+        <a class="button button-accent" href={`${prefix}/download`}>
+          {en ? "Get CongTrinhSnap" : "Tải ứng dụng ngay"}
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a class="button button-hero-ghost" href={`${prefix}/features`}>
+          {en ? "Explore all features" : "Khám phá tính năng"}
+        </a>
+      </div>
+      <div class="hero-platforms">
+        <span class="platform-chip"><Icon name="smartphone" size={14} /> Android</span>
+        <span class="platform-chip"><Icon name="monitor" size={14} /> Windows MSIX</span>
+        <span class="platform-chip"><Icon name="apple" size={14} /> iOS</span>
+        <span class="platform-chip"><Icon name="shield" size={14} /> Offline-first</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal="scale" data-delay="1">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="float-badge fb-top-left">
+        <div class="float-badge-icon tone-violet"><Icon name="compass" size={18} /></div>
+        <div>
+          <strong>{en ? "PDF & DXF CAD + AI" : "Bản vẽ PDF/DXF + AI"}</strong>
+          <span>{en ? "Layers, pins & measurements" : "Layer, ghim lỗi & đo đạc"}</span>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <img
+            src="/images/showcase/app-home.png"
+            alt={en ? "CongTrinhSnap project dashboard on mobile" : "Màn hình tổng quan danh sách công trình CongTrinhSnap"}
+            width="450"
+            height="800"
+          />
+        </div>
+      </div>
+
+      <div class="float-badge fb-bottom-right">
+        <div class="float-badge-icon tone-emerald"><Icon name="shield" size={18} /></div>
+        <div>
+          <strong>{en ? "Encrypted on your Drive" : "Mã hóa trên Drive của bạn"}</strong>
+          <span>AES-256-GCM · Argon2id</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-bar" data-reveal>
+      {stats.map(([val, label]) => (
+        <div class="stat-item">
+          <div class="stat-value">{val}</div>
+          <div class="stat-label">{label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<!-- INTERACTIVE 6-TAB WORKFLOW SHOWCASE -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <span class="eyebrow">{en ? "Interactive tour" : "Trải nghiệm từng phân hệ"}</span>
+      <h2>{en ? "Built around real construction workflows" : "Thiết kế sát thực tế thi công mỗi ngày"}</h2>
+      <p>
+        {en
+          ? "Switch tabs below to inspect real screenshots from CongTrinhSnap across field photography, CAD drawings, PDF reporting, warehouse inventory, finance, and security."
+          : "Chọn từng nhóm chức năng bên dưới để xem giao diện thực tế của CongTrinhSnap từ chụp ảnh hiện trường, bản vẽ CAD, báo cáo PDF đến vật tư, tài chính và bảo mật."}
+      </p>
+    </div>
+
+    <div class="showcase-shell" data-reveal="scale" id="interactiveShowcase">
+      <div class="showcase-tabs" role="tablist" aria-label={en ? "App feature tabs" : "Các phân hệ chính"}>
+        {showcase.map((item, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={["showcase-tab", idx === 0 ? "is-active" : ""]}
+            aria-selected={idx === 0 ? "true" : "false"}
+            aria-controls={`panel-${item.id}`}
+            data-tab={item.id}
+          >
+            <Icon name={item.icon} size={16} />
+            <span>{item.tabLabel}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="showcase-stage">
+        {showcase.map((item, idx) => (
+          <div
+            id={`panel-${item.id}`}
+            role="tabpanel"
+            class:list={["showcase-panel", idx === 0 ? "is-active" : ""]}
+            data-panel={item.id}
+          >
+            <div class="showcase-copy">
+              <span class="eyebrow eyebrow-amber">{item.eyebrow}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <ul class="check-list">
+                {item.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+              <a class="button button-ghost" href={item.guideHref}>
+                <Icon name="book" size={17} />
+                {item.guideLabel}
+              </a>
+            </div>
+            <div class="showcase-device">
+              <div class="phone-frame phone-light">
+                <div class="phone-screen">
+                  <img src={item.image} alt={item.imageAlt} loading="lazy" width="450" height="800" />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLETE 9-MODULE ECOSYSTEM GRID -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <span class="eyebrow">{en ? "Complete toolkit" : "Hệ sinh thái tính năng"}</span>
+      <h2>{en ? "Everything a site engineer, contractor, or PM needs" : "Một ứng dụng thay thế hàng loạt công cụ rời rạc"}</h2>
+      <p>
+        {en
+          ? "No more losing site photos in chat apps, guessing material stock, or spending hours formatting Word reports."
+          : "Không còn thất lạc ảnh trong nhóm chat, nhầm lẫn phiếu vật tư hay mất hàng giờ ghép báo cáo thủ công."}
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      {modules.map((m, idx) => (
+        <article class="feature-card" data-reveal data-delay={String((idx % 3) + 1)}>
+          <div class:list={["feature-icon", m.tone]}>
+            <Icon name={m.icon} size={22} />
+          </div>
+          <h3>{m.title}</h3>
+          <p>{m.summary}</p>
+          <div class="feature-tags">
+            {m.tags.map((t) => <span class="mini-tag">{t}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div style="text-align:center;margin-top:34px" data-reveal>
+      <a class="button" href={`${prefix}/features`}>
+        {en ? "View full feature breakdown" : "Xem chi tiết toàn bộ tính năng"}
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY & ARCHITECTURE BENTO -->
+<section class="section section-navy">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <span class="eyebrow eyebrow-dark">{en ? "Security & data ownership" : "Kiến trúc bảo mật & Chủ quyền dữ liệu"}</span>
+      <h2>{en ? "Your construction data stays encrypted and under your control" : "Dữ liệu công trình luôn được mã hóa và thuộc quyền kiểm soát của bạn"}</h2>
+      <p>
+        {en
+          ? "Designed from day one for privacy-sensitive construction firms, contractors, and supervision consultants."
+          : "Thiết kế ngay từ lõi cho các đội thi công, nhà thầu và đơn vị tư vấn giám sát coi trọng tính bảo mật hồ sơ."}
+      </p>
+    </div>
+
+    <div class="bento-grid">
+      {security.map((s, idx) => (
+        <article class="bento-card" data-reveal data-delay={String((idx % 2) + 1)}>
+          <div class="bento-icon"><Icon name={s.icon} size={22} /></div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- MULTI-PLATFORM & RESPONSIVE SHOWCASE -->
+<section class="section">
+  <div class="container split">
+    <div data-reveal="left">
+      <span class="eyebrow">{en ? "Cross-platform workspace" : "Đa nền tảng & Màn hình lớn"}</span>
+      <h2>{en ? "Capture on mobile, review & export on tablet or Windows" : "Chụp ảnh ngoài công trường, tổng hợp & xuất báo cáo trên màn hình lớn"}</h2>
+      <p class="muted">
+        {en
+          ? "CongTrinhSnap adapts smoothly from portrait smartphones to landscape tablets and Windows Desktop (MSIX), with up to 2 simultaneous active devices per Pro account."
+          : "Giao diện thích ứng mượt từ điện thoại cầm tay, máy tính bảng xoay ngang đến ứng dụng Windows Desktop (MSIX) — đồng bộ tối đa 2 thiết bị song song trên cùng tài khoản Pro."}
+      </p>
+      <ul class="check-list">
+        <li>{en ? "Android (Google Play) — full camera, QR scanner & field workflow" : "Android (Google Play) — đầy đủ camera hiện trường, quét QR & GPS"}</li>
+        <li>{en ? "Windows Desktop (MSIX) — DPAPI credential security & wide layout" : "Windows Desktop (MSIX) — bảo mật DPAPI, bố cục rộng xem bản vẽ & báo cáo"}</li>
+        <li>{en ? "iOS (App Store) — Apple Keychain security & unified cloud sync" : "iOS (App Store) — bảo mật Apple Keychain & đồng bộ dự án thống nhất"}</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="button" href={`${prefix}/download`}>{en ? "See platform availability" : "Xem phiên bản theo nền tảng"}</a>
+        <a class="button button-ghost" href={`${prefix}/pricing`}>{en ? "Compare Free, Pro & Team" : "So sánh Free, Pro & Team"}</a>
+      </div>
+    </div>
+
+    <div data-reveal="right">
+      <div class="tablet-frame">
+        <img
+          src="/images/showcase/app-landscape.png"
+          alt={en ? "CongTrinhSnap adaptive landscape layout on tablet" : "Giao diện xoay ngang tối ưu màn hình rộng của CongTrinhSnap"}
+          loading="lazy"
+          width="800"
+          height="450"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-STEP WORKFLOW -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <span class="eyebrow">{en ? "How it works" : "Quy trình 3 bước"}</span>
+      <h2>{en ? "Start organizing your first project in minutes" : "Bắt đầu chuẩn hóa công trình chỉ trong vài phút"}</h2>
+    </div>
+    <div class="steps-grid">
+      {steps.map(([num, title, desc], idx) => (
+        <article class="step-card" data-reveal data-delay={String(idx + 1)}>
+          <div class="step-num">{num}</div>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta" data-reveal="scale">
+      <div>
+        <h2>{en ? "Ready to bring discipline to every jobsite?" : "Sẵn sàng quản lý công trình bài bản hơn?"}</h2>
+        <p>
+          {en
+            ? "Start free with up to 10 projects and earn Tokens anytime, or unlock unlimited Pro & Team-Pro workflows."
+            : "Bắt đầu miễn phí với tối đa 10 công trình, linh hoạt mở rộng bằng Token hoặc nâng cấp Pro & Team-Pro cho cả doanh nghiệp."}
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-accent" href={`${prefix}/download`}>
+          {en ? "Get the app" : "Tải ứng dụng"}
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a class="button button-hero-ghost" href={`${prefix}/guides`}>
+          {en ? "Browse user guides" : "Xem hướng dẫn"}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const shell = document.getElementById("interactiveShowcase");
+    if (!shell) return;
+    const tabs = shell.querySelectorAll("[data-tab]");
+    const panels = shell.querySelectorAll("[data-panel]");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.getAttribute("data-tab");
+        tabs.forEach((t) => {
+          const active = t.getAttribute("data-tab") === id;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("is-active", p.getAttribute("data-panel") === id);
+        });
+      });
+    });
+  })();
+</script>

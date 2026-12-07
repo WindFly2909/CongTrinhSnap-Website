@@ -2,10 +2,38 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
+import Icon from "../../components/Icon.astro";
 import { getCollection } from "astro:content";
-const guides=(await getCollection("guides",({data})=>!data.draft)).sort((a,b)=>a.data.order-b.data.order);
+const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Hướng dẫn sử dụng | CongTrinhSnap" description="Hướng dẫn sử dụng ứng dụng CongTrinhSnap từng bước.">
-<SiteHeader /><main id="main"><section class="page-hero"><div class="container"><span class="eyebrow">Trung tâm hướng dẫn</span><h1>Sử dụng CongTrinhSnap</h1><p>Các hướng dẫn thực tế giúp bạn bắt đầu và khai thác ứng dụng hiệu quả.</p></div></section>
-<section class="section"><div class="container card-grid">{guides.length ? guides.map(guide=><a class="content-card" href={`/guides/${guide.id}`}><span class="eyebrow">{guide.data.category}</span><h2>{guide.data.title}</h2><p>{guide.data.description}</p></a>) : <div class="empty-state">Các bài hướng dẫn đang được biên soạn.</div>}</div></section></main><SiteFooter />
+<BaseLayout lang="vi" title="Hướng dẫn sử dụng | CongTrinhSnap" description="Hướng dẫn từng bước có ảnh minh họa cho mọi tính năng của CongTrinhSnap.">
+  <SiteHeader />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-dark">Trung tâm hướng dẫn</span>
+        <h1>Hướng dẫn sử dụng CongTrinhSnap</h1>
+        <p>Tài liệu từng bước có ảnh chụp thực tế giúp bạn làm chủ từ chụp ảnh hiện trường, bản vẽ CAD, báo cáo PDF, kho vật tư, tài chính đến thiết lập Team-Pro.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container card-grid">
+        {guides.length ? (
+          guides.map((guide, idx) => (
+            <a class="content-card" href={`/guides/${guide.id}`} data-reveal data-delay={String((idx % 3) + 1)}>
+              <span class="eyebrow">{guide.data.category}</span>
+              <h2 style="font-size:1.18rem;margin:14px 0 8px">{guide.data.title}</h2>
+              <p style="font-size:0.92rem;margin:0 0 14px">{guide.data.description}</p>
+              <span style="display:inline-flex;align-items:center;gap:6px;color:var(--blue-600);font-weight:700;font-size:0.86rem">
+                Đọc hướng dẫn <Icon name="arrow-right" size={15} />
+              </span>
+            </a>
+          ))
+        ) : (
+          <div class="empty-state">Các bài hướng dẫn đang được biên soạn.</div>
+        )}
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
 </BaseLayout>

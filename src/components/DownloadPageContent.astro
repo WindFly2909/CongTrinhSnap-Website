@@ -1,0 +1,111 @@
+---
+import Icon from "./Icon.astro";
+import release from "../content/site/app-release.json";
+
+interface Props {
+  lang: "vi" | "en";
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const prefix = en ? "/en" : "";
+const hasRelease = Boolean(release.apkUrl && release.apkUrl.trim().length > 0);
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow-dark">{en ? "Multi-Platform App" : "Ứng dụng đa nền tảng"}</span>
+    <h1>{en ? "Get CongTrinhSnap" : "Tải CongTrinhSnap"}</h1>
+    <p>
+      {en
+        ? "Built for Android smartphones & tablets, Windows Desktop (MSIX), and iOS — with unified cloud sync across up to 2 simultaneous devices on Pro."
+        : "Sẵn sàng cho điện thoại & máy tính bảng Android, máy tính Windows (MSIX) và iOS — đồng bộ dữ liệu liền mạch tối đa 2 thiết bị song song trên gói Pro."}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="platform-grid">
+      <!-- Android -->
+      <article class="platform-card primary-platform" data-reveal>
+        <div class="feature-icon"><Icon name="smartphone" size={24} /></div>
+        <span class="eyebrow">{en ? "Primary Field App" : "Ứng dụng hiện trường chính"}</span>
+        <h2>Android (Google Play)</h2>
+        <p class="muted" style="margin:0">
+          {en
+            ? "Full camera GPS stamping, PDF/DXF CAD drawing viewer, Ask AI, 6 PDF report types, QR inventory scanner, finance, and Team-Pro."
+            : "Đầy đủ chụp ảnh đóng dấu GPS, xem bản vẽ PDF/DXF, Hỏi AI, 6 loại báo cáo PDF, quét QR kho vật tư, tài chính và Team-Pro."}
+        </p>
+        {hasRelease ? (
+          <a class="button" href={release.apkUrl} rel="noopener noreferrer">
+            {en ? `Download v${release.version || "latest"}` : `Tải phiên bản ${release.version || "mới nhất"}`}
+          </a>
+        ) : (
+          <div class="mini-tag" style="align-self:flex-start;padding:8px 14px;background:var(--blue-50);border-color:var(--blue-100);color:var(--blue-600)">
+            {en ? "Google Play link updating soon" : "Liên kết Google Play đang cập nhật"}
+          </div>
+        )}
+        <div class="platform-meta">
+          {en ? "Requires Android 9.0 (API 28) or higher · Package: com.constructionhub.app" : "Yêu cầu Android 9.0 (API 28) trở lên · Gói: com.constructionhub.app"}
+        </div>
+      </article>
+
+      <!-- Windows MSIX -->
+      <article class="platform-card" data-reveal data-delay="1">
+        <div class="feature-icon tone-sky"><Icon name="monitor" size={24} /></div>
+        <span class="eyebrow">{en ? "Desktop Workspace" : "Bản máy tính văn phòng"}</span>
+        <h2>Windows 10 / 11 (MSIX)</h2>
+        <p class="muted" style="margin:0">
+          {en
+            ? "Wide-screen desktop workspace for reviewing site photos, inspecting blueprints, managing warehouse stock, and exporting polished PDF reports."
+            : "Không gian làm việc màn hình rộng cho văn phòng: duyệt ảnh hiện trường, rà bản vẽ, quản lý vật tư và xuất báo cáo PDF nhanh gọn."}
+        </p>
+        <div class="mini-tag" style="align-self:flex-start;padding:8px 14px">
+          {en ? "Microsoft Store certification in progress" : "Đang hoàn tất phát hành Microsoft Store"}
+        </div>
+        <div class="platform-meta">
+          {en ? "Windows 10 / 11 (64-bit) · DPAPI encrypted local credentials" : "Windows 10 / 11 (64-bit) · Bảo mật thông tin đăng nhập Windows DPAPI"}
+        </div>
+      </article>
+
+      <!-- iOS -->
+      <article class="platform-card" data-reveal data-delay="2">
+        <div class="feature-icon tone-navy"><Icon name="apple" size={24} /></div>
+        <span class="eyebrow">{en ? "Apple Ecosystem" : "Hệ sinh thái Apple"}</span>
+        <h2>iOS (App Store)</h2>
+        <p class="muted" style="margin:0">
+          {en
+            ? "Native Flutter experience for iPhone and iPad with Apple Keychain token storage and seamless sync with Android and Windows teammates."
+            : "Trải nghiệm mượt mà trên iPhone & iPad với bảo mật Apple Keychain và đồng bộ liền mạch cùng đồng đội dùng Android và Windows."}
+        </p>
+        <div class="mini-tag" style="align-self:flex-start;padding:8px 14px">
+          {en ? "App Store & TestFlight coming soon" : "Sắp phát hành trên TestFlight & App Store"}
+        </div>
+        <div class="platform-meta">
+          {en ? "iOS 15.0 or higher · Apple Keychain protection" : "iOS 15.0 trở lên · Bảo mật Apple Keychain"}
+        </div>
+      </article>
+    </div>
+
+    <div class="content-card" style="margin-top:32px;background:var(--amber-50);border-color:#fed7aa" data-reveal>
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <div class="feature-icon tone-amber" style="flex-shrink:0"><Icon name="shield" size={22} /></div>
+        <div>
+          <h3 style="margin:0 0 6px;color:var(--navy-950)">{en ? "Official distribution security notice" : "Lưu ý an toàn khi cài đặt"}</h3>
+          <p class="muted" style="margin:0">
+            {en
+              ? "Only install CongTrinhSnap from official stores (Google Play, Microsoft Store, App Store) or release links published directly on congtrinhsnap.pages.dev. Never install modified APK files from unknown websites."
+              : "Chỉ cài đặt CongTrinhSnap từ kho ứng dụng chính thức (Google Play, Microsoft Store, App Store) hoặc liên kết công bố trực tiếp tại congtrinhsnap.pages.dev. Không tải tệp APK từ các nguồn không rõ ràng."}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:34px" data-reveal>
+      <a class="button button-ghost" href={`${prefix}/guides/${en ? "getting-started" : "bat-dau-nhanh"}`}>
+        <Icon name="book" size={18} />
+        {en ? "Read the Quick Start Guide" : "Đọc hướng dẫn Bắt đầu nhanh"}
+      </a>
+    </div>
+  </div>
+</section>

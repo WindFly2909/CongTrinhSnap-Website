@@ -1,0 +1,147 @@
+---
+import Icon from "./Icon.astro";
+import { MODULES_VI, MODULES_EN } from "../data/siteContent";
+
+interface Props {
+  lang: "vi" | "en";
+}
+const { lang } = Astro.props;
+const en = lang === "en";
+const prefix = en ? "/en" : "";
+const modules = en ? MODULES_EN : MODULES_VI;
+
+const filters = en
+  ? [
+      ["all", "All modules"],
+      ["field", "Field & Photos"],
+      ["docs", "Drawings & PDF Reports"],
+      ["ops", "Materials & Finance"],
+      ["team", "Teams, QC & Security"],
+    ]
+  : [
+      ["all", "Tất cả phân hệ"],
+      ["field", "Hiện trường & Ảnh"],
+      ["docs", "Bản vẽ & Báo cáo PDF"],
+      ["ops", "Vật tư & Tài chính"],
+      ["team", "Đội nhóm, QC & Bảo mật"],
+    ];
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow-dark">{en ? "Full Feature Suite" : "Hệ thống tính năng"}</span>
+    <h1>{en ? "Every tool for modern construction teams" : "Đầy đủ công cụ cho kỹ sư, chủ thầu và đội thi công"}</h1>
+    <p>
+      {en
+        ? "Explore all 9 integrated modules inside CongTrinhSnap — built to work offline at the jobsite and sync securely across your team."
+        : "Khám phá 9 phân hệ tích hợp trong CongTrinhSnap — vận hành mượt khi mất mạng tại hiện trường và đồng bộ mã hóa xuyên suốt cả đội ngũ."}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar" id="featureFilters" role="tablist" aria-label={en ? "Filter features" : "Lọc nhóm tính năng"}>
+      {filters.map(([key, label], idx) => (
+        <button
+          type="button"
+          class:list={["filter-pill", idx === 0 ? "is-active" : ""]}
+          data-filter={key}
+          aria-pressed={idx === 0 ? "true" : "false"}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+
+    <div class="feature-grid" id="featureModuleGrid">
+      {modules.map((m, idx) => (
+        <article class="feature-card" data-category={m.category} data-reveal data-delay={String((idx % 3) + 1)}>
+          <div class:list={["feature-icon", m.tone]}>
+            <Icon name={m.icon} size={22} />
+          </div>
+          <h3>{m.title}</h3>
+          <p>{m.summary}</p>
+          <ul class="check-list" style="margin:14px 0 16px">
+            {m.points.map((pt) => <li style="font-size:0.88rem;padding:4px 0 4px 26px">{pt}</li>)}
+          </ul>
+          <a class="nav-link" style="padding:0;color:var(--blue-600);display:inline-flex;align-items:center;gap:6px" href={m.guideHref}>
+            {en ? "Step-by-step guide" : "Xem hướng dẫn chi tiết"}
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container split">
+    <div data-reveal="left">
+      <span class="eyebrow">{en ? "Report Center highlight" : "Điểm nhấn: Trung tâm Báo cáo"}</span>
+      <h2>{en ? "6 specialized report types with one unified layout engine" : "6 mẫu báo cáo chuyên biệt cùng một hệ thống dàn trang chuẩn"}</h2>
+      <p class="muted">
+        {en
+          ? "Whether you need a quick daily photo summary, a QC punch-list showing original vs. retaken photos, or a formal Technical Dossier with company stamp and signatures, CongTrinhSnap builds it automatically."
+          : "Từ báo cáo hình ảnh nhanh cuối ngày, báo cáo kiểm soát chất lượng QC đối chiếu ảnh lỗi – ảnh chụp lại, đến bộ Hồ sơ kỹ thuật đóng dấu công ty — tất cả đều xuất tự động và nhất quán."}
+      </p>
+      <a class="button" href={`${prefix}/guides/${en ? "pdf-reports-and-backup" : "bao-cao-pdf-va-sao-luu"}`}>
+        {en ? "Explore Report Center guide" : "Xem hướng dẫn Trung tâm Báo cáo"}
+      </a>
+    </div>
+    <div class="showcase-device" data-reveal="right">
+      <div class="phone-frame phone-light">
+        <div class="phone-screen">
+          <img
+            src="/images/showcase/app-report-center.png"
+            alt={en ? "CongTrinhSnap Report Center with 6 report types" : "Trung tâm Báo cáo với 6 loại báo cáo trên CongTrinhSnap"}
+            loading="lazy"
+            width="450"
+            height="800"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta" data-reveal="scale">
+      <div>
+        <h2>{en ? "Want to compare Free, Token, Pro & Team-Pro?" : "Muốn so sánh quyền lợi giữa Free, Token, Pro và Team-Pro?"}</h2>
+        <p>{en ? "See exactly what is included for individual engineers and construction companies." : "Xem bảng đối chiếu chi tiết hạn mức và tính năng theo từng quy mô sử dụng."}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-accent" href={`${prefix}/pricing`}>
+          {en ? "View plans & comparison" : "Xem bảng gói & so sánh"}
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const bar = document.getElementById("featureFilters");
+    const grid = document.getElementById("featureModuleGrid");
+    if (!bar || !grid) return;
+    const pills = bar.querySelectorAll("[data-filter]");
+    const cards = grid.querySelectorAll("[data-category]");
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const key = pill.getAttribute("data-filter");
+        pills.forEach((p) => {
+          const active = p.getAttribute("data-filter") === key;
+          p.classList.toggle("is-active", active);
+          p.setAttribute("aria-pressed", String(active));
+        });
+        cards.forEach((card) => {
+          const show = key === "all" || card.getAttribute("data-category") === key;
+          card.style.display = show ? "" : "none";
+        });
+      });
+    });
+  })();
+</script>

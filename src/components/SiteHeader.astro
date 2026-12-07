@@ -1,42 +1,101 @@
 ---
+import Icon from "./Icon.astro";
+
 const isEnglish = Astro.url.pathname === "/en" || Astro.url.pathname.startsWith("/en/");
-const links = isEnglish ? [
-  { href: "/en", label: "Home" },
-  { href: "/en/features", label: "Features" },
-  { href: "/en/guides", label: "Guides" },
-  { href: "/en/blog", label: "Blog" },
-  { href: "/en/pricing", label: "Free & Pro" },
-  { href: "/en/support", label: "Support" }
-] : [
-  { href: "/", label: "Trang chủ" },
-  { href: "/features", label: "Tính năng" },
-  { href: "/guides", label: "Hướng dẫn" },
-  { href: "/blog", label: "Blog" },
-  { href: "/pricing", label: "Free & Pro" },
-  { href: "/support", label: "Hỗ trợ" }
-];
+const links = isEnglish
+  ? [
+      { href: "/en", label: "Home" },
+      { href: "/en/features", label: "Features" },
+      { href: "/en/pricing", label: "Plans & Team" },
+      { href: "/en/guides", label: "Guides" },
+      { href: "/en/blog", label: "Blog" },
+      { href: "/en/support", label: "Support" },
+    ]
+  : [
+      { href: "/", label: "Trang chủ" },
+      { href: "/features", label: "Tính năng" },
+      { href: "/pricing", label: "Gói & Team" },
+      { href: "/guides", label: "Hướng dẫn" },
+      { href: "/blog", label: "Blog" },
+      { href: "/support", label: "Hỗ trợ" },
+    ];
+
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const viPath = path.replace(/^\/en(?=\/|$)/, "") || "/";
 const enPath = `/en${viPath === "/" ? "" : viPath}`;
-const viTarget = ["/", "/features", "/pricing", "/support", "/download", "/privacy", "/terms", "/delete-account", "/blog", "/guides"].includes(viPath) ? viPath : (viPath.startsWith("/blog/") ? "/blog" : viPath.startsWith("/guides/") ? "/guides" : "/");
-const enTarget = ["/en", "/en/features", "/en/pricing", "/en/support", "/en/download", "/en/privacy", "/en/terms", "/en/delete-account", "/en/blog", "/en/guides"].includes(enPath) ? enPath : (enPath.startsWith("/en/blog/") ? "/en/blog" : enPath.startsWith("/en/guides/") ? "/en/guides" : "/en");
+const knownVi = ["/", "/features", "/pricing", "/support", "/download", "/privacy", "/terms", "/delete-account", "/blog", "/guides"];
+const knownEn = ["/en", "/en/features", "/en/pricing", "/en/support", "/en/download", "/en/privacy", "/en/terms", "/en/delete-account", "/en/blog", "/en/guides"];
+const viTarget = knownVi.includes(viPath)
+  ? viPath
+  : viPath.startsWith("/blog/")
+  ? "/blog"
+  : viPath.startsWith("/guides/")
+  ? "/guides"
+  : "/";
+const enTarget = knownEn.includes(enPath)
+  ? enPath
+  : enPath.startsWith("/en/blog/")
+  ? "/en/blog"
+  : enPath.startsWith("/en/guides/")
+  ? "/en/guides"
+  : "/en";
 ---
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href={isEnglish ? "/en" : "/"} aria-label={`CongTrinhSnap – ${isEnglish ? "Home" : "Trang chủ"}`}>
-      <img src="/images/logo-mark.svg" alt="" width="44" height="44" />
+      <img src="/images/logo-mark.svg" alt="" width="40" height="40" />
       <span>CongTrinh<span class="brand-accent">Snap</span></span>
     </a>
-    <nav aria-label={isEnglish ? "Main navigation" : "Điều hướng chính"}>
-      {links.map((link) => <a class:list={["nav-link", path === link.href ? "active" : ""]} href={link.href}>{link.label}</a>)}
+
+    <nav class="main-nav" aria-label={isEnglish ? "Main navigation" : "Điều hướng chính"}>
+      {links.map((link) => {
+        const isActive =
+          link.href === "/" || link.href === "/en"
+            ? path === link.href
+            : path === link.href || path.startsWith(link.href + "/");
+        return (
+          <a class:list={["nav-link", isActive ? "active" : ""]} href={link.href}>
+            {link.label}
+          </a>
+        );
+      })}
     </nav>
+
     <div class="header-actions">
       <div class="language-switch" aria-label={isEnglish ? "Choose language" : "Chọn ngôn ngữ"}>
         <a href={viTarget} lang="vi" aria-current={!isEnglish ? "page" : undefined}>VI</a>
-        <span aria-hidden="true">|</span>
         <a href={enTarget} lang="en" aria-current={isEnglish ? "page" : undefined}>EN</a>
       </div>
-      <a class="button button-small" href={isEnglish ? "/en/download" : "/download"}>{isEnglish ? "Get the app" : "Tải ứng dụng"} <span aria-hidden="true">↗</span></a>
+      <a class="button button-small" href={isEnglish ? "/en/download" : "/download"}>
+        {isEnglish ? "Get the app" : "Tải ứng dụng"}
+      </a>
+      <button
+        id="navToggle"
+        class="nav-toggle"
+        type="button"
+        aria-label={isEnglish ? "Toggle menu" : "Mở menu"}
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <Icon name="menu" size={20} />
+      </button>
     </div>
   </div>
 </header>
+
+<div id="mobileDrawer" class="mobile-drawer" aria-label={isEnglish ? "Mobile menu" : "Menu di động"}>
+  {links.map((link) => {
+    const isActive =
+      link.href === "/" || link.href === "/en"
+        ? path === link.href
+        : path === link.href || path.startsWith(link.href + "/");
+    return (
+      <a class:list={["nav-link", isActive ? "active" : ""]} href={link.href}>
+        {link.label}
+      </a>
+    );
+  })}
+  <a class="button" style="margin-top:8px" href={isEnglish ? "/en/download" : "/download"}>
+    {isEnglish ? "Download CongTrinhSnap" : "Tải ứng dụng CongTrinhSnap"}
+  </a>
+</div>
