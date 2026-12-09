@@ -335,6 +335,17 @@ export const MODULES_VI: FeatureModule[] = [
     guideHref: "/guides/quan-ly-tai-chinh",
   },
   {
+    id: "labor",
+    category: "ops",
+    icon: "clipboard-check",
+    tone: "tone-sky",
+    title: "Nhân công, Chấm công, Ứng & Lương",
+    summary: "Quản lý danh sách thợ, chấm công hằng ngày (Đủ / Nửa / Phép / Vắng + tăng ca), ghi nhận ứng lương và đối chiếu bảng lương khấu trừ theo nhóm hoặc toàn công trình.",
+    points: ["Bảo mật chặt theo Nhóm thi công + sổ riêng cấp công trình của Chủ", "Tổng hợp liên công trình & tự động phát hiện chấm trùng ngày", "Xuất PDF A4 ngang, CSV bảng công/lương & đồng bộ Google Sheets nhiều tab"],
+    tags: ["Chấm công", "Ứng & Lương", "Google Sheets"],
+    guideHref: "/guides/nhan-cong-cham-cong",
+  },
+  {
     id: "workgroups",
     category: "team",
     icon: "check-circle",
@@ -437,6 +448,17 @@ export const MODULES_EN: FeatureModule[] = [
     guideHref: "/en/guides/project-finance",
   },
   {
+    id: "labor",
+    category: "ops",
+    icon: "clipboard-check",
+    tone: "tone-sky",
+    title: "Labor, Attendance, Advances & Payroll",
+    summary: "Manage site workers, log daily attendance (Full / Half / Leave / Absent + overtime), record cash advances, and reconcile net payroll per crew or project.",
+    points: ["Strict WorkGroup privacy + Owner's project-level labor ledger", "Cross-project overview with automatic double-booking detection", "Export A4 landscape PDF, payroll CSV & multi-tab Google Sheets sync"],
+    tags: ["Attendance", "Advances & Payroll", "Google Sheets"],
+    guideHref: "/en/guides/labor-attendance-payroll",
+  },
+  {
     id: "workgroups",
     category: "team",
     icon: "check-circle",
@@ -473,7 +495,7 @@ export const MODULES_EN: FeatureModule[] = [
 
 export const COMPARE_VI: ComparisonRow[] = [
   { feature: "Số lượng công trình tự tạo", free: "10 công trình (+ mở thêm bằng Token)", pro: "Không giới hạn", team: "Không giới hạn (trên kho Team)" },
-  { feature: "Ảnh, video, ghi chú, đóng dấu GPS, vật tư, tài chính", free: "Đầy đủ", pro: "Đầy đủ", team: "Đầy đủ cho mọi thành viên" },
+  { feature: "Ảnh, video, ghi chú, đóng dấu GPS, vật tư, nhân công, tài chính", free: "Đầy đủ", pro: "Đầy đủ", team: "Đầy đủ cho mọi thành viên" },
   { feature: "Trình xem bản vẽ PDF / Ảnh / DXF CAD", free: "Cơ bản (giới hạn 20 ghim/bản vẽ)", pro: "Không giới hạn ghim, phân tích & Hỏi AI", team: "Đầy đủ mức Pro cho cả đội" },
   { feature: "Báo cáo PDF (6 loại) & Thương hiệu công ty", free: "Bản tiêu chuẩn (hoặc đổi PDF Pro bằng Token)", pro: "Không giới hạn ảnh, logo, chữ ký & con dấu", team: "Thương hiệu chung toàn công ty (9 trường + dấu)" },
   { feature: "Ảnh bìa đầu trang tùy chỉnh", free: "2 Token / lần đổi (khôi phục miễn phí)", pro: "Miễn phí không giới hạn", team: "Miễn phí không giới hạn" },
@@ -484,7 +506,7 @@ export const COMPARE_VI: ComparisonRow[] = [
 
 export const COMPARE_EN: ComparisonRow[] = [
   { feature: "Projects you can create", free: "10 projects (+ expand via Tokens)", pro: "Unlimited", team: "Unlimited (on Team backend)" },
-  { feature: "Photos, videos, GPS stamp, inventory & finance", free: "Full access", pro: "Full access", team: "Full access for all members" },
+  { feature: "Photos, videos, GPS stamp, inventory, labor & finance", free: "Full access", pro: "Full access", team: "Full access for all members" },
   { feature: "PDF / Image / DXF CAD Drawing Viewer", free: "Standard (up to 20 pins/drawing)", pro: "Unlimited pins, CAD analysis & Ask AI", team: "Full Pro drawing suite for every seat" },
   { feature: "PDF Reports (6 types) & Custom Branding", free: "Standard (or 1-time Pro PDF via Token)", pro: "Unlimited photos, logo, signature & stamp", team: "Shared company branding across all members" },
   { feature: "Custom header cover photo", free: "2 Tokens per change (reset free)", pro: "Free & unlimited", team: "Free & unlimited" },
