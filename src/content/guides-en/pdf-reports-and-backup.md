@@ -14,10 +14,10 @@ CongTrinhSnap's **Report Center** automatically compiles your field photos, site
 
 ## 1. Six specialized PDF report types
 
-Open a project → tap **Reports** to choose the exact document you need:
+Open a project → tap the project info card (or **`⋮` → Report Center**) to pick the exact document you need:
 
 1. **Project overview:** Executive summary with key project metadata, figures, cover photo, and progress conclusion.
-2. **Photo report:** Photos organized by date or Work Group with captions (choose **1 / 2 / 4 photos per page** in **A4 Portrait or Landscape**).
+2. **Photo report:** Photos organized by date or Work Group with captions — **automatically pulls on-demand HD originals and renders non-destructive vector annotations crisply** (choose **1 / 2 / 4 photos per page** in **A4 Portrait or Landscape**).
 3. **Construction diary:** Daily site notes paired automatically with all photos taken on each day.
 4. **Project dossier:** All-in-one handover file combining photos, construction diary, and drawing register with a structured table of contents.
 5. **Quality Control (QC):** Pass / Fail / Retake statistics alongside paired **original defect vs. retaken proof photos** grouped by crew.
@@ -42,8 +42,9 @@ Open a project → tap **Reports** to choose the exact document you need:
   - **Save:** Save the PDF directly to device storage.
   - **Print:** Send straight to a Wi-Fi or system printer with zero extra tools.
 
-## 4. `.zip` Backup / Restore & Scheduled Snapshots
+## 4. Full `.zip` Backup / Restore, Snapshots & 30-Day Cloud Grace
 
-- **Export `.zip`:** On the Projects list, tap `⋮` on a project card → **Export backup (.zip)** to package all photos, videos, drawings, and notes into a portable offline archive.
-- **Import `.zip`:** Go to **Account → Settings → Data & Drive → Import backup (.zip)** to restore an entire project cleanly onto another device.
-- **Scheduled Snapshots (Pro):** Enable **Scheduled Snapshots** under **Pro Settings** to generate periodic encrypted backup snapshots automatically.
+- **Full `.zip` Export:** On the Projects list, tap `⋮` on a project card → **Export backup (.zip)** to package all photos, videos, vector annotations, drawings (with markups), notes, **WorkGroups, Labor tables, and Finance records with local attachments** into one portable offline archive.
+- **Import `.zip`:** Go to **Account → Settings → Data & Drive → Import backup (.zip)** to merge and restore an entire project safely onto another device.
+- **Scheduled Snapshots (Pro / Team-Pro):** Enable **Scheduled Snapshots** under **Pro Settings** to generate encrypted backup snapshots (with an optional read-only `ledger_summary.json` matching your permissions) saved to your Google Drive.
+- **30-Day Cloud Read-Only Grace:** If a High-Speed Cloud plan or Storage Add-on expires, all cloud files remain readable and downloadable for **30 days** (with reminders on days 1 / 15 / 25 / 29) so you can renew or back up without data loss.

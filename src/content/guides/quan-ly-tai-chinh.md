@@ -31,17 +31,19 @@ Tính năng **Tài chính** (dành cho gói **Pro / Team-Pro**) giúp chủ th�
    - Thêm từng hạng mục phụ (ví dụ: *Hàng rào*, *Nhà kho + WC*), nhập riêng chi phí vật tư và nhân công, cập nhật trạng thái (*Đang thi công*, *Hoàn thành*...) và tiến độ %.
    - Bật tùy chọn **Phiếu vật tư cấp đội (khấu trừ kho CT chính)** nếu vật tư dùng cho hạng mục phụ lấy trực tiếp từ kho vật tư đã mua của công trình chính.
 3. **Tab Phát sinh:**
-   - Bấm **+ Thêm phát sinh** → chọn **Vật tư** (nhập nhiều dòng vật tư, bật/tắt **Phiếu vật tư cấp đội**) hoặc **Nhân công** (tính **Theo khoán** hoặc **Theo ngày công**: Số thợ × Số ngày × Đơn giá, hỗ trợ đính kèm hóa đơn/chứng từ).
+   - Bấm **+ Thêm phát sinh** → chọn **Vật tư** (nhập nhiều dòng vật tư, bật/tắt **Phiếu vật tư cấp đội**) hoặc **Nhân công** (tính **Theo khoán** hoặc **Theo ngày công**: Số thợ × Số ngày × Đơn giá).
+   - **Đồng bộ ảnh hóa đơn/chứng từ mã hóa đa thiết bị:** Mọi ảnh hóa đơn đính kèm trên dòng phát sinh hoặc chi phí vật tư đều được mã hóa `CTS2` và tự động đồng bộ qua Cloud/Drive giữa Chủ công trình và Kế toán (chỉ những người có quyền Tài chính mới xem được).
 
 ![Màn hình Thêm phát sinh vật tư với tùy chọn Phiếu vật tư cấp đội](/images/guides/features/finance-add-extra.png)
 
 4. **Tab Ghi chú:**
    - Ghi nhanh các thỏa thuận thanh toán, đợt tạm ứng với chủ nhà — đồng bộ Cloud hai chiều theo từng công trình.
+5. **Sao lưu ngoại tuyến `.zip`:** Xuất tệp `.zip` công trình hiện đã bao gồm trọn bộ dữ liệu **Tài chính** và ảnh chứng từ cục bộ để lưu trữ hoặc khôi phục khi đổi máy.
 
 ## 3. Phân quyền 2 tầng & Đồng bộ 2 chiều
 
 - **Cấp tài khoản (Thiết lập Pro → Quản lý Tài chính):** Bật/tắt toàn cục và đặt mặc định cho công trình mới.
-- **Cấp công trình (Chủ công trình):** Bấm `⋮` → **Cài đặt Tài chính** để bật/tắt cho công trình đó, chọn quyền thành viên, hoặc bấm **Phân quyền đích danh** để gán vai trò **Kế toán / Quản lý** (được xem & nhập liệu) hay **Chỉ xem** cho từng thành viên.
+- **Cấp công trình (Chủ công trình):** Bấm `⋮` → **Cài đặt Tài chính** (hoặc cấu hình ngay trong màn **Phân quyền thành viên thống nhất**) để gán vai trò **Kế toán / Quản lý** (được xem & nhập liệu) hay **Chỉ xem** cho từng thành viên. Vai trò **Chủ nhà · Chỉ xem (`VIEWER`)** của công trình bị khóa không thấy dữ liệu Tài chính.
 - Mọi thay đổi được đồng bộ realtime qua Firestore theo từng mục riêng biệt (không ghi đè chéo khi Chủ và Kế toán nhập liệu cùng lúc).
 
 ![Màn hình Phân quyền Tài chính cho Kế toán và thành viên](/images/guides/features/finance-roles.png)

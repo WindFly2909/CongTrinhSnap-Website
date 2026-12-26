@@ -1,6 +1,6 @@
 ---
-title: "Project Notes, Zero-Knowledge Private Vault & Multi-Layer Security"
-description: "Keep shared daily site logs for your crew, protect Private Notes with PIN lock and Argon2id + AES-256-GCM encryption, and enable delete PIN protection."
+title: "Notes, Zero-Knowledge Vault, Gmail Recovery & CTS2 Security"
+description: "Keep shared daily logs, protect Private Notes with Argon2id, use CTS2 encryption, Backup Sign-in Password, 24-char Recovery Code, Login Email Transfer & Owner Handover."
 order: 4
 category: "Notes"
 draft: false
@@ -36,5 +36,19 @@ CongTrinhSnap cleanly separates **Shared Notes** (synced with everyone on the pr
 
 - **Screenshot blocking:** While viewing or editing **Private Notes**, the app automatically blocks screenshots (`FLAG_SECURE`) and hides content from the Recent Apps switcher.
 - **Auto-lock timeout:** Switching away from the app beyond your configured timeout automatically re-locks private notes.
-- **PIN for deleting:** Go to **Account → Settings → Security → PIN for deleting** to set a 4–6 digit PIN required before deleting projects or critical records.
+- **PIN for deleting:** Go to **Account → Settings → Security → PIN for deleting** to set a 4–6 digit PIN (includes **Forgot PIN** with account re-authentication) required before deleting projects or critical records.
+- **CTS2 context-bound stream encryption:** All shared photos, videos, drawings, vector markups, and receipt photos use client-side AES-256-GCM **CTS2** encryption bound to project, item, and key version (100% backward-compatible with `CTS1`).
 - **Platform-native credential protection:** Sign-in tokens and security keys are protected by each operating system's native vault (**Android Keystore**, **Windows DPAPI** `CryptProtectData`, and **Apple Keychain**).
+
+## 5. Gmail-Loss Protection: Backup Password, 24-Char Recovery Code & Email Change
+
+Stay protected against losing access to your Gmail account by setting up three recovery layers under **Account → Settings → Security**:
+
+1. **Backup sign-in password:** Attach a backup email+password sign-in directly to your same account (UID). If your Gmail is ever locked or lost, you can sign in with your backup password and use **Offline Emergency Rescue** to export full `.zip` backups.
+2. **24-character Account Recovery Code:** Generate and safely store a 24-character recovery code in case you lose both Gmail access and your backup password. Stored only as a salted one-way hash (`scrypt`) with 5-attempt lockout protection, it **automatically rotates to a fresh code after each use**.
+3. **Change login email:** Once a backup password is set, migrate your account to a **new Gmail address** (verified via Google ID Token) while **preserving 100% of your projects, memberships, WorkGroups, and Pro/Team entitlements**.
+
+## 6. Project Owner Handover & Safe Account Deletion
+
+- **Transfer project ownership (Owner Handover):** When handing off a project — or before deleting your account — open **Members → `⋮` on the receiving teammate → Transfer ownership**. Ownership, cloud files, and storage quota move atomically (with automatic multi-batch resume and a **Continue handover** button for projects with thousands of files).
+- **Delete account:** Under **Settings → Security → Delete account**, remove your account, owned projects, server-only recovery/entitlement/quota records, and queue permanent cleanup of your owned Cloudflare R2 blobs.

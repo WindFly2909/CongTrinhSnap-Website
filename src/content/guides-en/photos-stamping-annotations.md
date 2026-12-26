@@ -30,17 +30,22 @@ Every inspection photo and site video is organized cleanly inside its project so
   - **Project address & GPS coordinates:** Embeds verified location data on site photos (location permission is requested only when you turn GPS stamping on).
   - **Custom stamp (Company logo & text):** Adds your company branding or custom inspection text directly onto site photos.
 
-## 3. Annotate directly on photos
+## 3. Non-Destructive Multi-Author Vector Annotations
 
-- Right after capture — or while viewing any photo in the gallery — tap the **Annotate** button.
-- Draw circles, arrows, callouts, and descriptive text directly over the photo and save.
-- **Edit permissions:** Members can edit annotations on photos they created; Project Owners can edit any photo; **Viewers** are strictly read-only and do not see edit or delete actions.
+- Right after capture — or while viewing any photo in the gallery — tap **Annotate**.
+- Draw **Arrows**, **Boxes**, **Circles**, **Text**, **Measurements**, and **Numbered Callouts (`Pin 1-2`)** with a **1-tap toggle to show or hide inline note boxes right beside each numbered pin**.
+- Choose **Save on this photo & sync Cloud (Recommended)** to **keep the original photo untouched**: lightweight vector markups merge automatically across authors, toggle on/off in the viewer with the eye icon, and render crisply in PDF reports. Choose **Save as new flattened photo** whenever you need a baked-in JPEG copy for outside sharing.
+- **Edit permissions:** Members with write access in a group can add annotations; View-Only group members (`wgViewers`) and project **Viewers** cannot edit (while `wgViewers` can **Copy** the photo along with captions and vector markups into a group they write to).
 
-## 4. Work Groups & QC Inspection
+## 4. Mobile Data Saving: Thumbnails-First & On-Demand HD
 
-- Use the tab bar beneath the module grid (**All**, **+**) to separate photos by **Work Group** (e.g., *Architecture*, *Structure*, *Electrical*, *Plumbing*, *Finishing*).
-- Inside the photo viewer, **Supervisors** and **Team Leaders** can set **QC status**:
-  - **Pass:** Inspection item approved.
-  - **Fail:** Defect recorded for rectification.
-  - **Retake:** Requests a follow-up photo after rework — original defect photos and retaken proof photos are paired automatically inside the **Quality Control PDF Report**.
-- Tap **Select** to batch-delete items or instantly generate a **Photo PDF Report** from selected photos.
+- With **Data-saving media sync (thumbnails first)** enabled (**Settings → Data & Drive**), teammates see encrypted thumbnails immediately without downloading gigabytes of full-size photos in the background.
+- Opening a photo to zoom, annotate, or export a PDF automatically fetches the HD original on demand.
+- Choose **Standard / High photo quality** and enable **Upload videos over Wi-Fi only** so site photos still sync over cellular data while large videos wait for Wi-Fi.
+
+## 5. Work Groups, Cross-Group Copy & QC Inspection
+
+- Use the tab bar beneath the module grid to separate photos by **Work Group** (*Architecture*, *Structure*, *Electrical*, *Plumbing*, *Finishing*, etc.).
+- **Copy to group:** Creates an independent CTS2-encrypted copy carrying both caption and vector markups into the destination Work Group.
+- Inside the photo viewer, **Project Owners**, **Supervisors**, and **Group Leaders** (following the Owner's Pro/Team plan) can set **QC status** (**Pass / Fail / Retake**) — defect and retake photos pair automatically inside the **Quality Control PDF Report**. Supervisors and Group Leaders can also review or restore hidden items within their scope.
+- Tap **Select** to batch-hide/delete items or generate a **Photo PDF Report** immediately.

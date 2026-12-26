@@ -1,17 +1,32 @@
 ---
-title: "Tạo Team cho nhóm của bạn trong 10 phút"
-description: "Hướng dẫn từng bước kèm ảnh chụp thật trên Google Cloud & Firebase Console để thiết lập máy chủ riêng miễn phí cho Team-Pro."
+title: "Gói Team-Pro (5 / 15 / 50 chỗ ngồi) & Cloud tốc độ cao"
+description: "Tổng quan quyền lợi Team-Pro sẵn dùng ngay không cần cài máy chủ (50–500 GB Cloud tốc độ cao, thương hiệu chung) kèm tài liệu lưu trữ cho các đội Firebase riêng cũ."
 order: 9
 category: "Team-Pro"
 draft: false
 ---
 
-Team-Pro lưu dữ liệu công trình của nhóm bạn trong **kho Google Cloud của chính bạn**. Nhà phát triển không có quyền đọc dữ liệu đó. Hạn mức miễn phí của Google thường đủ cho nhóm tới 50 người.
+## Dùng ngay Team-Pro không cần thiết lập máy chủ
 
-**Bạn cần chuẩn bị:**
+Từ phiên bản mới nhất, **Team-Pro (5 / 15 / 50 chỗ ngồi)** hoạt động **sẵn sàng ngay sau khi nâng cấp** trên hạ tầng đám mây chính thức của CongTrinhSnap mà **không cần tự tạo dự án Firebase hay cấu hình kỹ thuật phức tạp**:
+
+- **Dung lượng Cloud tốc độ cao (mã hóa CTS2) đi kèm sẵn:**
+  - **Team-Pro 5 chỗ:** **50 GB** Cloud tốc độ cao.
+  - **Team-Pro 15 chỗ:** **150 GB** Cloud tốc độ cao.
+  - **Team-Pro 50 chỗ:** **500 GB** Cloud tốc độ cao.
+  - Có thể mua cộng dồn thêm **Add-on dung lượng (+50 / +200 / +500 GB)** bất cứ lúc nào.
+- **Quyền lợi toàn đội:** Mọi thành viên tham gia công trình của Chủ Team đều được dùng mức Pro không quảng cáo, xuất báo cáo PDF gắn **thương hiệu công ty dùng chung (logo, 9 trường, chữ ký & con dấu)**, mở khóa vai trò **Kế toán vật tư**, **gán quyền hàng loạt nhiều công trình** và **Bàn giao quyền Chủ**.
+- **Ân hạn 30 ngày:** Nếu gói Team-Pro hết hạn, toàn bộ tệp Cloud được giữ ở chế độ chỉ-đọc thêm **30 ngày** (vẫn xem, tải và xuất PDF / `.zip`) để bạn kịp gia hạn hoặc sao lưu.
+
+---
+
+## Phụ lục (Nâng cao / Đội cũ): Thiết lập máy chủ Firebase riêng (BYO)
+
+> **Lưu ý:** Lối vào tạo máy chủ Firebase riêng (BYO) đã được ẩn mặc định với người dùng mới để đơn giản hóa trải nghiệm. Các đội đã thiết lập Team Firebase riêng từ phiên bản trước vẫn được duy trì hoạt động và tương thích đầy đủ; hướng dẫn 9 bước bên dưới được giữ lại để tra cứu bảo trì.
+
+**Chuẩn bị cho đội quản trị Firebase riêng:**
 - Tài khoản Gmail (cùng Gmail đã đăng ký gói Team-Pro / Pro).
-- Máy tính có trình duyệt (làm nhanh hơn), mở song song ứng dụng **CongTrinhSnap** trên điện thoại để dùng nút **Sao chép** và nút **Kiểm tra**.
-- Mất khoảng **10 phút**.
+- Máy tính có trình duyệt, mở song song ứng dụng **CongTrinhSnap** trên điện thoại.
 
 ---
 

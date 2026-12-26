@@ -17,8 +17,10 @@ The **Labor & Attendance** module lets crew leaders, site engineers, and contrac
   - **Group Leaders** can add/edit workers, log daily attendance, and record cash advances.
   - Every member in the group can export PDF, CSV, or sync Google Sheets for their group.
   - If a member's access is revoked, the app automatically wipes that group's local cached labor records.
-- **Owner's project-level ledger (`_general`):**
-  - Available exclusively to the **Project Owner** for managing direct project-level labor without setting up WorkGroups. Only the Owner can view and edit this ledger.
+- **Owner's project-level ledger (`_general`) & Labor PIN Lock:**
+  - Designed for the **Project Owner** to track direct project-level labor without setting up WorkGroups.
+  - Toggle **Labor PIN Lock (4–6 digits)** right from the toolbar to guard the project ledger or grant read-only access to authorized members who know the PIN.
+  - **Strict Viewer lockdown:** Project-level **Viewers** are completely blocked from accessing Labor data.
 
 ---
 
@@ -31,14 +33,15 @@ In the **Workers** tab, tap **+ Add worker** to record:
 
 ---
 
-## 3. Fast daily attendance & offline queue
+## 3. AM/PM shift attendance, Edit History & offline queue
 
 In the **Attendance** tab:
 1. Pick the target date from the date bar at the top.
 2. Tap to mark each worker:
-   - **Full (`1.0`)** · **Half (`0.5`)** · **Leave (`0`)** · **Absent (`0`)**
+   - **Full (`1.0`)** · **Morning (`0.5`)** · **Afternoon (`0.5`)** · **Leave (`0`)** · **Absent (`0`)**
 3. Enter **overtime hours (OT)** and an optional **daily note**.
-4. When working offline on site, all attendance marks and cash advances are queued locally and synced automatically to the cloud once connectivity returns.
+4. **Edit History (`History`):** Tap the history icon in the toolbar to audit who created, edited, or deleted any attendance mark or cash advance (with before/after summaries) for complete payroll transparency.
+5. When working offline on site, all attendance marks and cash advances are queued locally and synced automatically to the cloud once connectivity returns.
 
 ---
 
@@ -61,9 +64,10 @@ Open **Labor Overview** directly from the **Home dashboard**:
 
 ---
 
-## 6. Export A4 Landscape PDF, CSV & Google Sheets sync
+## 6. Export A4 Landscape PDF, Safe CSV & Google Sheets Sync
 
 Tap **Export / Share** from the Labor screen to choose:
-1. **A4 Landscape PDF**: complete worker roster plus a daily attendance matrix, ready to print and sign.
-2. **CSV (Excel)**: UTF-8 BOM attendance or payroll sheets with formula-injection protection.
+1. **A4 Landscape PDF**: complete worker roster plus a daily attendance matrix (and optional payroll/advances summary), ready to print and sign.
+2. **CSV (Excel)**: UTF-8 BOM attendance or payroll sheets with automatic formula-injection neutralization (`=`, `+`, `-`, `@`, tab).
 3. **Google Sheets Sync (API v4)**: creates or updates a multi-tab spreadsheet (Workers, Monthly Attendance, Advances & Payroll) directly in your Google Drive using only the narrow `drive.file` scope.
+   - **Sharing privacy protection:** Whenever you uncheck **Payroll / Phone / ID numbers** while updating an existing spreadsheet, the app clears stale rows/columns, detects older payroll or cross-language tabs still present in the file, and offers a 1-tap **"Create clean copy"** button (creating a clean shareable file without overwriting your primary sync link).

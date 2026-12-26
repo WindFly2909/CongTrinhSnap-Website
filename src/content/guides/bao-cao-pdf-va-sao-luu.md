@@ -14,10 +14,10 @@ draft: false
 
 ## 1. Sáu loại báo cáo PDF chuyên biệt
 
-Mở công trình → chọn thẻ **Báo cáo** để chọn đúng mẫu bạn cần:
+Mở công trình → bấm vào thẻ thông tin công trình (hoặc menu **`⋮` → Trung tâm Báo cáo**) để chọn đúng mẫu bạn cần:
 
 1. **Tổng quan công trình:** Thông tin dự án, số liệu tổng hợp, ảnh đại diện và nhận xét tiến độ.
-2. **Báo cáo hình ảnh:** Xuất ảnh theo ngày hoặc theo từng Nhóm thi công kèm chú thích rõ ràng (hỗ trợ chọn **1 / 2 / 4 ảnh mỗi trang**, khổ **A4 Dọc hoặc Ngang**).
+2. **Báo cáo hình ảnh:** Xuất ảnh theo ngày hoặc theo từng Nhóm thi công — **tự động tải bản gốc HD đối với ảnh đang lưu dạng ảnh thu nhỏ và hiển thị sắc nét toàn bộ chú thích vector** (chọn **1 / 2 / 4 ảnh mỗi trang**, khổ **A4 Dọc hoặc Ngang**).
 3. **Nhật ký thi công:** Tổng hợp ghi chú công trường theo từng ngày kèm loạt ảnh chụp của đúng ngày đó.
 4. **Tổng hợp hồ sơ (Project Dossier):** Đóng gói trọn bộ ảnh, nhật ký thi công và danh mục bản vẽ vào một tệp PDF hoàn chỉnh có mục lục.
 5. **Kiểm soát chất lượng (QC):** Thống kê tỷ lệ Đạt / Chưa đạt / Chụp lại, hiển thị rõ cặp **ảnh lỗi gốc – ảnh chụp lại khắc phục** theo từng nhóm thi công.
@@ -42,8 +42,9 @@ Mở công trình → chọn thẻ **Báo cáo** để chọn đúng mẫu bạn
   - **Lưu vào máy:** Lưu tệp PDF về thư mục Tải xuống / Thiết bị.
   - **In trực tiếp:** Gửi thẳng tới máy in Wi-Fi / hệ thống in Android mà không cần qua app trung gian.
 
-## 4. Xuất / Nhập sao lưu `.zip` & Snapshot định kỳ
+## 4. Xuất / Nhập sao lưu `.zip` trọn bộ & Snapshot định kỳ
 
-- **Xuất `.zip`:** Tại danh sách công trình, bấm `⋮` trên thẻ công trình → **Xuất sao lưu (.zip)** để đóng gói toàn bộ ảnh, video, bản vẽ và ghi chú thành 1 tệp `.zip` lưu trữ ngoại tuyến trên máy tính hoặc ổ cứng.
-- **Nhập `.zip`:** Vào **Tài khoản → Cài đặt → Dữ liệu & Drive → Nhập dữ liệu (.zip)** để khôi phục nguyên vẹn công trình sang thiết bị mới.
-- **Snapshot định kỳ (Pro):** Bật **Snapshot định kỳ** trong **Thiết lập Pro** để ứng dụng tự động tạo bản chụp dự phòng định kỳ cho các dự án quan trọng.
+- **Xuất `.zip` trọn bộ:** Tại danh sách công trình, bấm `⋮` trên thẻ công trình → **Xuất sao lưu (.zip)** để đóng gói toàn bộ ảnh, video, chú thích vector, bản vẽ (kèm markup), ghi chú, **nhóm thi công, bảng Nhân công và dữ liệu Tài chính kèm ảnh chứng từ cục bộ** thành 1 tệp `.zip` lưu trữ ngoại tuyến.
+- **Nhập `.zip`:** Vào **Tài khoản → Cài đặt → Dữ liệu & Drive → Nhập dữ liệu (.zip)** để khôi phục nguyên vẹn công trình sang thiết bị mới (hỗ trợ gộp an toàn, chống ghi đè).
+- **Snapshot định kỳ (Pro / Team-Pro):** Bật **Snapshot định kỳ** trong **Thiết lập Pro** để tạo bản chụp dự phòng (kèm tóm tắt sổ sách chỉ-đọc `ledger_summary.json` theo đúng quyền đọc của bạn) lưu an toàn trên Google Drive.
+- **Gia hạn & Ân hạn Cloud 30 ngày:** Nếu gói Cloud tốc độ cao hoặc Add-on dung lượng hết hạn, toàn bộ tệp của bạn vẫn được giữ ở chế độ **chỉ-đọc thêm 30 ngày** kèm nhắc nhở ở các mốc ngày 1 / 15 / 25 / 29 để bạn kịp gia hạn hoặc sao lưu về Drive.

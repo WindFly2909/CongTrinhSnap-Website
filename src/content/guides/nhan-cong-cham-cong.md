@@ -17,8 +17,10 @@ Phân hệ **Nhân công & Chấm công** giúp đội trưởng, kỹ sư hiệ
   - **Trưởng nhóm** có quyền thêm/sửa nhân công, chấm công hằng ngày và ghi nhận ứng lương.
   - Mọi thành viên trong nhóm đều có thể xuất báo cáo PDF, CSV hoặc đồng bộ Google Sheets của nhóm mình.
   - Nếu thành viên bị gỡ khỏi nhóm, ứng dụng tự động dọn sạch dữ liệu cache cục bộ của nhóm đó trên máy.
-- **Sổ riêng cấp công trình của Chủ (`_general`):**
-  - Dành riêng cho **Chủ công trình** khi muốn tự chấm công đội thợ trực tiếp ở cấp công trình mà không cần chia nhóm thi công. Chỉ Chủ công trình có quyền xem và chỉnh sửa sổ này.
+- **Sổ riêng cấp công trình của Chủ (`_general`) & Khóa PIN Nhân công:**
+  - Dành cho **Chủ công trình** khi muốn chấm công đội thợ trực tiếp ở cấp công trình mà không cần chia nhóm thi công.
+  - Có thể bật **Khóa PIN Nhân công (4–6 số)** ngay trên thanh công cụ để bảo vệ sổ cấp công trình hoặc cho phép thành viên được cấp PIN mở xem sổ đọc an toàn.
+  - **Khóa vai trò Chỉ xem (`VIEWER`):** Thành viên ở vai trò Chủ nhà / Chỉ xem bị chặn hoàn toàn không đọc được dữ liệu Nhân công.
 
 ---
 
@@ -31,14 +33,15 @@ Trong tab **Nhân sự**, bấm **+ Thêm nhân công** để nhập:
 
 ---
 
-## 3. Chấm công nhanh theo ngày & Chạy offline
+## 3. Chấm công ca Sáng/Chiều, Nhật ký chỉnh sửa & Chạy offline
 
 Trong tab **Chấm công**:
 1. Chọn ngày cần chấm trên thanh lịch ở đầu màn hình.
 2. Chạm chọn nhanh trạng thái cho từng thợ:
-   - **Đủ (`1.0`)** · **Nửa (`0.5`)** · **Phép (`0`)** · **Vắng (`0`)**
+   - **Đủ (`1.0`)** · **Ca Sáng (`0.5`)** · **Ca Chiều (`0.5`)** · **Phép (`0`)** · **Vắng (`0`)**
 3. Nhập **giờ tăng ca (OT)** và **ghi chú ngày** nếu có.
-4. Khi ngoài công trường không có sóng, mọi lượt chấm công và ứng lương đều được lưu vào hàng đợi offline trên máy và tự động đồng bộ realtime lên Cloud ngay khi có mạng trở lại.
+4. **Nhật ký chỉnh sửa (`Lịch sử`):** Bấm biểu tượng Lịch sử trên thanh công cụ để xem đầy đủ ai đã tạo, sửa hoặc xóa từng lượt chấm công và khoản ứng tiền (trước/sau thay đổi) — minh bạch tuyệt đối khi đối chiếu cuối tháng.
+5. Khi ngoài công trường không có sóng, mọi lượt chấm công và ứng lương đều được lưu vào hàng đợi offline trên máy và tự động đồng bộ realtime lên Cloud ngay khi có mạng trở lại.
 
 ---
 
@@ -61,9 +64,10 @@ Mở mục **Tổng hợp nhân công** ngay từ bảng điều khiển **Trang
 
 ---
 
-## 6. Xuất PDF A4 ngang, CSV & Đồng bộ Google Sheets
+## 6. Xuất PDF A4 ngang, CSV an toàn & Đồng bộ Google Sheets
 
 Bấm biểu tượng **Xuất / Chia sẻ** ở góc trên màn hình Nhân công để chọn:
-1. **PDF A4 ngang**: gồm danh sách nhân sự + ma trận bảng chấm công theo ngày, sẵn sàng in ký xác nhận.
-2. **CSV (Excel)**: xuất bảng chấm công hoặc bảng đối chiếu lương chuẩn UTF-8 BOM, chống lỗi công thức Excel.
+1. **PDF A4 ngang**: gồm danh sách nhân sự + ma trận bảng chấm công theo ngày (tùy chọn kèm bảng lương/ứng), sẵn sàng in ký xác nhận.
+2. **CSV (Excel)**: xuất bảng chấm công hoặc bảng đối chiếu lương chuẩn UTF-8 BOM, tự động trung hòa ký tự đầu công thức (`=`, `+`, `-`, `@`, tab) chống lỗi CSV injection trên Excel/Sheets.
 3. **Đồng bộ Google Sheets (API v4)**: tạo/cập nhật bảng tính Google Trang tính tách nhiều tab (Nhân sự, Chấm công theo tháng, Ứng & Lương) sử dụng đúng quyền hẹp `drive.file` trên Google Drive của bạn.
+   - **Bảo vệ quyền riêng tư khi chia sẻ:** Nếu bạn tắt tùy chọn xuất **Lương / SĐT / CCCD** khi cập nhật lại tệp Google Sheets cũ, ứng dụng tự động dọn sạch cột/dòng thừa, nhận diện các tab lương hoặc tab ngôn ngữ cũ còn tồn tại và cung cấp ngay nút **"Tạo bản sạch để chia sẻ"** (tạo file mới chỉ chứa đúng phần đã chọn mà không làm mất link đồng bộ chính).

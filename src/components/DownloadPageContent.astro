@@ -33,8 +33,8 @@ const hasRelease = Boolean(release.apkUrl && release.apkUrl.trim().length > 0);
         <h2>Android (Google Play)</h2>
         <p class="muted" style="margin:0">
           {en
-            ? "Full camera GPS stamping, PDF/DXF CAD drawing viewer, Ask AI, 6 PDF report types, QR inventory scanner, finance, and Team-Pro."
-            : "Đầy đủ chụp ảnh đóng dấu GPS, xem bản vẽ PDF/DXF, Hỏi AI, 6 loại báo cáo PDF, quét QR kho vật tư, tài chính và Team-Pro."}
+            ? "Full GPS photo stamping, non-destructive vector markups, PDF/DXF CAD viewer, Ask AI, 6 PDF report types, QR inventory, AM/PM labor payroll, finance, CTS2 encryption & 16 UI languages."
+            : "Đầy đủ chụp ảnh GPS, chú thích vector không phá hủy, xem bản vẽ PDF/DXF, Hỏi AI, 6 loại báo cáo PDF, kho QR, chấm công ca Sáng/Chiều, tài chính, mã hóa CTS2 & 16 ngôn ngữ."}
         </p>
         {hasRelease ? (
           <a class="button" href={release.apkUrl} rel="noopener noreferrer">
@@ -46,7 +46,7 @@ const hasRelease = Boolean(release.apkUrl && release.apkUrl.trim().length > 0);
           </div>
         )}
         <div class="platform-meta">
-          {en ? "Requires Android 9.0 (API 28) or higher · Package: com.constructionhub.app" : "Yêu cầu Android 9.0 (API 28) trở lên · Gói: com.constructionhub.app"}
+          {en ? "Requires Android 9.0 (API 28) or higher · 16 languages · Package: com.constructionhub.app" : "Yêu cầu Android 9.0 (API 28) trở lên · 16 ngôn ngữ · Gói: com.constructionhub.app"}
         </div>
       </article>
 

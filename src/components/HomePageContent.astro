@@ -15,44 +15,44 @@ const stats = en
   ? [
       ["10", "Core field-to-office modules"],
       ["6 PDF", "Automated report templates"],
-      ["AES-256", "Client-side Drive & Vault encryption"],
-      ["3 OS", "Android · Windows MSIX · iOS"],
+      ["CTS2", "AES-256-GCM & Argon2id encryption"],
+      ["16", "Languages · Android / Win / iOS"],
     ]
   : [
       ["10", "Phân hệ từ hiện trường đến văn phòng"],
       ["6 mẫu PDF", "Báo cáo tự động chuẩn hồ sơ"],
-      ["AES-256", "Mã hóa Drive & Két ghi chú riêng"],
-      ["3 nền tảng", "Android · Windows MSIX · iOS"],
+      ["CTS2", "Mã hóa AES-256-GCM & Argon2id"],
+      ["16", "Ngôn ngữ · Android / Win / iOS"],
     ];
 
 const security = en
   ? [
       {
         icon: "cloud" as const,
-        title: "Your Google Drive, your data (CTS1)",
-        desc: "Every shared photo, video, and drawing is encrypted client-side with AES-256-GCM before upload, using only the narrow drive.file scope — CongTrinhSnap cannot read unrelated Drive files.",
+        title: "CTS2 Client-Side Encryption (Drive & High-Speed Cloud)",
+        desc: "Every photo, video, drawing, and receipt is encrypted on-device with CTS2 context-bound AES-256-GCM before upload — whether stored on your own Google Drive (narrow drive.file scope) or High-Speed Cloud storage.",
       },
       {
         icon: "lock" as const,
         title: "Zero-Knowledge Private Vault (CSNV)",
-        desc: "Sensitive project notes are locked with Argon2id key derivation + AES-256-GCM. Neither DoS Studio nor any server can decrypt your private vault or reset your recovery code.",
-      },
-      {
-        icon: "building" as const,
-        title: "Team-Pro on your company's Firebase",
-        desc: "Enterprise teams run Team-Pro directly on their own Firebase Spark project — keeping full ownership of team projects, members, and branding.",
+        desc: "Sensitive project notes are locked with Argon2id key derivation + AES-256-GCM. Neither DoS Studio nor any server can decrypt your private vault or reset your recovery key.",
       },
       {
         icon: "shield" as const,
-        title: "Offline-First + Delete PIN & 7-Day Trash",
-        desc: "Works smoothly with zero internet on construction sites via local SQLite, guarded by anti-brute-force delete PIN, 7-day Trash bin, and ZIP/Drive restore.",
+        title: "Gmail-Loss Recovery & Owner Handover",
+        desc: "Set a backup sign-in password, save an auto-rotating 24-character recovery code, change your login Gmail without losing data or Pro, and hand over project ownership with cloud files intact.",
+      },
+      {
+        icon: "building" as const,
+        title: "Offline-First + 4-Tier Archive & Delete PIN",
+        desc: "Works smoothly with zero signal on jobsites via local SQLite, backed by 4-tier Project Archive, anti-brute-force Delete PIN, 7-day Trash, and full .zip backups (including Labor & Finance).",
       },
     ]
   : [
       {
         icon: "cloud" as const,
-        title: "Google Drive của bạn, dữ liệu của bạn (CTS1)",
-        desc: "Mọi ảnh, video và bản vẽ chia sẻ đều được mã hóa AES-256-GCM ngay trên máy trước khi tải lên Drive của chính bạn (chỉ dùng quyền drive.file — app không thể đọc tệp khác).",
+        title: "Mã hóa đầu-cuối CTS2 (Google Drive & Cloud tốc độ cao)",
+        desc: "Mọi ảnh, video, bản vẽ và hóa đơn đều được mã hóa AES-256-GCM chuẩn CTS2 ngay trên máy trước khi tải lên Google Drive của bạn (quyền hẹp drive.file) hoặc kho Cloud tốc độ cao.",
       },
       {
         icon: "lock" as const,
@@ -60,14 +60,14 @@ const security = en
         desc: "Ghi chú nhạy cảm được bảo vệ bằng Argon2id + AES-256-GCM kèm mã khôi phục. Cả DoS Studio lẫn máy chủ đều không thể đọc hay giải mã nội dung két của bạn.",
       },
       {
-        icon: "building" as const,
-        title: "Team-Pro vận hành trên Firebase riêng",
-        desc: "Doanh nghiệp và tổ đội có thể kết nối dự án Firebase Spark riêng để làm chủ 100% dữ liệu công trình, thành viên và bộ thương hiệu báo cáo dùng chung.",
+        icon: "shield" as const,
+        title: "Phòng mất Gmail, Đổi Email & Bàn giao Chủ công trình",
+        desc: "Đặt mật khẩu đăng nhập dự phòng, lưu mã khôi phục 24 ký tự tự xoay vòng, đổi Gmail đăng nhập không mất dữ liệu/gói Pro và bàn giao quyền Chủ kèm toàn bộ tệp đám mây.",
       },
       {
-        icon: "shield" as const,
-        title: "Chạy mượt khi mất mạng + PIN xóa & Thùng rác 7 ngày",
-        desc: "Lưu cục bộ SQLite ngay tại công trường không có sóng, bảo vệ xóa bằng mã PIN chống dò, Thùng rác 7 ngày và khôi phục trọn vẹn từ .zip hoặc Google Drive.",
+        icon: "building" as const,
+        title: "Chạy mượt khi mất mạng + Lưu trữ 4 tầng & PIN xóa",
+        desc: "Lưu cục bộ SQLite ngay tại công trường không có sóng, lưu trữ công trình 4 tầng, mã PIN xóa chống dò, Thùng rác 7 ngày và sao lưu .zip trọn bộ cả Nhân công & Tài chính.",
       },
     ];
 
@@ -100,8 +100,8 @@ const steps = en
       </h1>
       <p class="hero-copy">
         {en
-          ? "Organize GPS-stamped site photos, native PDF & DXF CAD drawings with Ask AI, 6 automated PDF report templates, jobsite warehouse inventory, project finance, and encrypted team collaboration."
-          : "Tập hợp ảnh hiện trường đóng dấu GPS, trình xem bản vẽ PDF/DXF tích hợp Hỏi AI, 6 mẫu báo cáo PDF tự động, kho vật tư, tài chính công trình và cộng tác nhóm mã hóa trong một ứng dụng duy nhất."}
+          ? "Organize GPS-stamped site photos with non-destructive vector markups, native PDF & DXF CAD drawings with Ask AI, 6 automated PDF report templates, warehouse inventory, shift attendance & payroll, project finance, and CTS2-encrypted team collaboration across 16 languages."
+          : "Tập hợp ảnh hiện trường đóng dấu GPS kèm chú thích vector, trình xem bản vẽ PDF/DXF tích hợp Hỏi AI, 6 mẫu báo cáo PDF tự động, kho vật tư, chấm công – tính lương, tài chính công trình và cộng tác nhóm mã hóa CTS2 với 16 ngôn ngữ."}
       </p>
       <div class="hero-actions">
         <a class="button button-accent" href={`${prefix}/download`}>
@@ -144,7 +144,7 @@ const steps = en
       <div class="float-badge fb-bottom-right">
         <div class="float-badge-icon tone-emerald"><Icon name="shield" size={18} /></div>
         <div>
-          <strong>{en ? "Encrypted on your Drive" : "Mã hóa trên Drive của bạn"}</strong>
+          <strong>{en ? "CTS2 Encrypted Sync" : "Đồng bộ mã hóa CTS2"}</strong>
           <span>AES-256-GCM · Argon2id</span>
         </div>
       </div>
