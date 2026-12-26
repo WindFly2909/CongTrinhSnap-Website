@@ -31,17 +31,19 @@ The **Finance** module (for **Pro / Team-Pro**) tracks real-world construction a
    - Add individual sub-projects (e.g., *Boundary Fence*, *Storage & Restroom*) with separate material & labor costs, status (*In progress*, *Completed*, etc.), and progress %.
    - Toggle **Team Material Voucher (deduct from main stock)** when materials for a sub-project are drawn from the main project's purchased stock.
 3. **Extra Costs tab:**
-   - Tap **+ Add extra** → choose **Materials** (multi-line material list with optional **Team Material Voucher** stock deduction) or **Labor** (**Lump-sum** or **Daily rate**: Workers × Days × Rate, with receipt attachment).
+   - Tap **+ Add extra** → choose **Materials** (multi-line material list with optional **Team Material Voucher** stock deduction) or **Labor** (**Lump-sum** or **Daily rate**: Workers × Days × Rate).
+   - **Cross-device encrypted receipt photos:** Receipt photos attached to extra costs or material expenses are encrypted with **CTS2** and synced automatically across devices between the Owner and authorized Accountants (strictly hidden from unauthorized members).
 
 ![Add Extra Expense screen with Team Material Voucher toggle](/images/guides/features/finance-add-extra.png)
 
 4. **Notes tab:**
    - Record payment milestones and client billing notes, synced two-way to the cloud.
+5. **Full `.zip` offline backup:** Exporting a project `.zip` now includes Finance JSON data and local receipt attachments for offline archiving and device migration.
 
 ## 3. Two-tier permissions & 2-way cloud sync
 
 - **Account level (Pro Settings → Finance):** Enable/disable globally and set the default for new projects.
-- **Project level (Owner only):** Tap `⋮` → **Finance Settings** to toggle per project, configure member access, or tap **Assign roles** to grant named **Accountant / Manager** or **Viewer** permissions.
+- **Project level (Owner only):** Tap `⋮` → **Finance Settings** (or configure directly in the **Unified Member Role Config** screen) to assign named **Accountant / Manager** or **Viewer** permissions. Project-level **Viewers** are strictly blocked from viewing Finance data.
 - Every section syncs independently via Firestore so Owner and Accountant edits on different tabs never overwrite each other.
 
 ![Finance Roles screen for assigning Accountant and Viewer access](/images/guides/features/finance-roles.png)

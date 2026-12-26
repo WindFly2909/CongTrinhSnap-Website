@@ -35,9 +35,9 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
         </p>
         <ul>
           <li>{en ? "Up to 10 self-created projects (+ expand with Tokens)" : "Tối đa 10 công trình tự tạo (+ mở thêm bằng Token)"}</li>
-          <li>{en ? "GPS photos, videos, notes, materials & project finance" : "Ảnh đóng dấu GPS, video, ghi chú, vật tư & tài chính"}</li>
+          <li>{en ? "GPS photos, vector markups, videos, notes, inventory (50 SKUs), labor & finance" : "Ảnh GPS, chú thích vector, video, ghi chú, kho (50 mã), nhân công & tài chính"}</li>
           <li>{en ? "PDF & DXF CAD viewer (up to 20 pins/drawing)" : "Xem bản vẽ PDF & DXF CAD (tối đa 20 ghim/bản vẽ)"}</li>
-          <li>{en ? "Encrypted sync via your own Google Drive" : "Đồng bộ mã hóa qua Google Drive của chính bạn"}</li>
+          <li>{en ? "CTS2 encrypted sync on your Google Drive (+ optional Cloud Add-ons)" : "Đồng bộ mã hóa CTS2 qua Google Drive của bạn (+ mua thêm Add-on Cloud)"}</li>
           <li>{en ? "Custom header cover photo (2 Tokens/change, reset free)" : "Đổi ảnh bìa đầu trang (2 Token/lần, khôi phục miễn phí)"}</li>
         </ul>
         <a class="button button-ghost" href={`${prefix}/download`}>{en ? "Start Free" : "Bắt đầu miễn phí"}</a>
@@ -52,11 +52,11 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
             : "Dành cho kỹ sư giám sát và chủ thầu quản lý nhiều công trình song song, không quảng cáo và không giới hạn."}
         </p>
         <ul>
-          <li>{en ? "Unlimited projects & unlimited drawing pins" : "Không giới hạn số công trình và số ghim bản vẽ"}</li>
-          <li>{en ? "Full CAD analysis (layers, block count, lengths) & Ask AI" : "Phân tích CAD (layer, đếm block, đo) & Hỏi AI bản vẽ"}</li>
-          <li>{en ? "Unlimited PDF reports with custom logo, signature & stamp" : "Xuất PDF không giới hạn kèm logo, chữ ký & con dấu riêng"}</li>
-          <li>{en ? "Scheduled backup snapshots & ad-free experience" : "Snapshot sao lưu định kỳ & loại bỏ hoàn toàn quảng cáo"}</li>
-          <li>{en ? "Sync up to 2 simultaneous devices (Android / Windows / iOS)" : "Dùng song song tối đa 2 thiết bị (Android / Windows / iOS)"}</li>
+          <li>{en ? "Unlimited projects, unlimited material SKUs & unlimited drawing pins" : "Không giới hạn công trình, mã vật tư và số ghim bản vẽ"}</li>
+          <li>{en ? "Includes High-Speed Cloud storage: 10 GB (monthly) or 20 GB (yearly)" : "Tặng sẵn Cloud tốc độ cao: 10 GB (gói tháng) · 20 GB (gói năm)"}</li>
+          <li>{en ? "Full CAD analysis (layers, block count, lengths), Ask AI & Stocktake" : "Phân tích CAD (layer, đếm block, đo), Hỏi AI & Kiểm kê kho"}</li>
+          <li>{en ? "Unlimited PDF reports with custom logo, signature & stamp + ad-free" : "Xuất PDF không giới hạn kèm logo, chữ ký & con dấu + không quảng cáo"}</li>
+          <li>{en ? "4-tier Project Archive, Snapshots & up to 2 simultaneous devices" : "Lưu trữ 4 tầng, Snapshot định kỳ & dùng song song 2 thiết bị"}</li>
         </ul>
         <a class="button" href={`${prefix}/download`}>{en ? "Upgrade inside the app" : "Nâng cấp trong ứng dụng"}</a>
       </article>
@@ -66,20 +66,43 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
         <h2>Team-Pro</h2>
         <p class="muted">
           {en
-            ? "Run your company's projects on your own Firebase Spark backend with 5, 15, or 30 seats and unified company branding."
-            : "Vận hành công trình trên dự án Firebase Spark riêng của công ty với gói 5, 15 hoặc 30 chỗ ngồi và bộ thương hiệu báo cáo dùng chung."}
+            ? "Ready out of the box for construction companies & crews with 5, 15, or 50 seats, high-speed Cloud storage, and unified company branding — no manual server setup needed."
+            : "Sẵn sàng dùng ngay cho công ty và đội thi công với gói 5, 15 hoặc 50 chỗ ngồi, dung lượng Cloud tốc độ cao và bộ thương hiệu báo cáo dùng chung — không cần tự cấu hình máy chủ."}
         </p>
         <ul>
-          <li>{en ? "All members get Pro-tier reporting & ad-free Team projects" : "Mọi thành viên trong công trình Team dùng mức Pro, không quảng cáo"}</li>
-          <li>{en ? "100% data ownership on your company's Firebase project" : "Chủ quyền dữ liệu 100% trên dự án Firebase riêng của công ty"}</li>
-          <li>{en ? "Shared company branding: logo, 9 fields, signature & stamp" : "Thương hiệu công ty dùng chung: logo, 9 trường, chữ ký & dấu"}</li>
-          <li>{en ? "Team-wide archive schedule, Admin roles & WorkGroups QC" : "Lịch lưu trữ chung, phân quyền Quản trị & Nhóm thi công QC"}</li>
-          <li>{en ? "Guided step-by-step setup right inside the app" : "Hướng dẫn thiết lập từng bước có hình ảnh ngay trong ứng dụng"}</li>
+          <li>{en ? "50 GB (5 seats) · 150 GB (15 seats) · 500 GB (50 seats) High-Speed Cloud" : "Cloud tốc độ cao: 50 GB (5 chỗ) · 150 GB (15 chỗ) · 500 GB (50 chỗ)"}</li>
+          <li>{en ? "All members get ad-free Pro reporting, CAD tools & WorkGroups QC" : "Mọi thành viên dùng mức Pro không quảng cáo, đủ công cụ CAD & QC"}</li>
+          <li>{en ? "Shared company branding: logo, 9 fields, signature & stamp" : "Thương hiệu công ty dùng chung: logo, 9 trường, chữ ký & con dấu"}</li>
+          <li>{en ? "Accountant role, bulk multi-project role assignment & Owner Handover" : "Vai trò Kế toán, gán quyền hàng loạt nhiều công trình & Bàn giao Chủ"}</li>
+          <li>{en ? "Full backward compatibility for existing self-hosted BYO Firebase Teams" : "Giữ tương thích trọn vẹn với các đội đã thiết lập Firebase riêng từ trước"}</li>
         </ul>
         <a class="button button-accent" href={`${prefix}/guides/${en ? "create-a-team" : "tao-team"}`}>
-          {en ? "View Team-Pro setup guide" : "Xem hướng dẫn tạo Team"}
+          {en ? "Learn about Team-Pro" : "Tìm hiểu gói Team-Pro"}
         </a>
       </article>
+    </div>
+
+    <!-- High-Speed Cloud Storage Add-ons -->
+    <div class="content-card" style="margin-top:28px;background:var(--emerald-50, #ecfdf5);border-color:#a7f3d0" data-reveal>
+      <div class="split" style="gap:24px">
+        <div>
+          <span class="eyebrow">{en ? "Cloud Storage Add-ons" : "Gói dung lượng Cloud mua thêm"}</span>
+          <h3 style="margin:10px 0 6px;font-size:1.25rem;color:var(--navy-950)">
+            {en ? "Need extra high-speed encrypted cloud space for large projects?" : "Cần thêm dung lượng Cloud tốc độ cao cho các dự án nhiều ảnh/video?"}
+          </h3>
+          <p class="muted" style="margin:0">
+            {en
+              ? "Add +50 GB, +200 GB, or +500 GB of CTS2-encrypted High-Speed Cloud storage independently — works for Free accounts or stacks directly on top of your Pro / Team-Pro quota, with a 30-day read-only grace period if a plan expires."
+              : "Mua thêm độc lập +50 GB, +200 GB hoặc +500 GB lưu trữ Cloud tốc độ cao (mã hóa CTS2) — áp dụng cho cả tài khoản Free hoặc cộng dồn trực tiếp vào hạn mức Pro / Team-Pro, kèm thời gian ân hạn chỉ-đọc 30 ngày khi hết hạn."}
+          </p>
+        </div>
+        <div class="feature-tags" style="margin:0;align-content:center">
+          <span class="mini-tag">+50 GB Cloud</span>
+          <span class="mini-tag">+200 GB Cloud</span>
+          <span class="mini-tag">+500 GB Cloud</span>
+          <span class="mini-tag">{en ? "30-day read-only grace" : "Ân hạn chỉ-đọc 30 ngày"}</span>
+        </div>
+      </div>
     </div>
 
     <!-- Token Exchange Explainer -->

@@ -19,7 +19,9 @@ The **Drawings** module puts your complete blueprint set in your pocket — smoo
    - **PDF** blueprints (multi-page navigation and **password-protected PDF support**).
    - **Images** (high-resolution JPG/PNG plans).
    - **Native CAD DXF files** rendered directly inside the built-in CAD viewer with no external app required.
-3. Organize blueprints by discipline (*Architecture*, *Structure*, *Electrical*, *Plumbing*, etc.). Drawings and pins are encrypted on-device and synced to Google Drive for your whole team.
+3. **Discipline tags & WorkGroup isolation (`GROUP_ONLY`):** Assign drawings to specific disciplines (*Architecture*, *Structure*, *Electrical*, *Plumbing*, etc.) and Work Groups so each trade sees only its assigned plans. Supervisors and Group Leaders can review and restore hidden drawings in their scope.
+4. **Copy drawing to another group:** Choose **Copy to group** to create an independent CTS2-encrypted copy carrying all markups/pins and automatically cloning linked pinned photos into the destination group.
+5. Drawings and pins are encrypted client-side (**CTS2**) and synced automatically via Cloud/Drive for your team.
 
 ## 2. Pin site photos & mark issues (Pin / Cloud / Arrow)
 

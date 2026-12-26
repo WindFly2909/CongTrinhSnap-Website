@@ -1,6 +1,6 @@
 ---
-title: "Ghi chú công trình, Két ghi chú riêng & Bảo mật đa lớp"
-description: "Lưu nhật ký công trình chung cho cả nhóm, tạo Ghi chú riêng mã hóa Zero-Knowledge Argon2id + AES-256-GCM và đặt mã PIN bảo vệ xóa."
+title: "Ghi chú, Két riêng tư, Cứu hộ mất Gmail & Bảo mật CTS2"
+description: "Lưu nhật ký công trình, Két ghi chú Zero-Knowledge Argon2id, mã hóa CTS2, Mật khẩu dự phòng, Mã khôi phục 24 ký tự, Đổi email và Bàn giao quyền Chủ."
 order: 4
 category: "Ghi chú"
 draft: false
@@ -36,5 +36,19 @@ CongTrinhSnap tách bạch **Ghi chú chung** (đồng bộ cho toàn bộ thàn
 
 - **Chặn chụp màn hình:** Khi mở hoặc soạn **Ghi chú riêng**, ứng dụng tự động bật cờ chống chụp màn hình (`FLAG_SECURE`) và ẩn nội dung khỏi danh sách ứng dụng chạy gần đây (*Recents*).
 - **Tự động khóa:** Rời ứng dụng quá thời gian chờ cài đặt sẽ tự động khóa khu vực ghi chú riêng.
-- **Mã PIN khi xóa:** Vào **Tài khoản → Cài đặt → Bảo mật → Mã PIN khi xóa** để đặt mã PIN 4–6 số. Mỗi khi xóa công trình hoặc xóa dữ liệu quan trọng, ứng dụng sẽ yêu cầu nhập PIN để chống xóa nhầm.
+- **Mã PIN khi xóa:** Vào **Tài khoản → Cài đặt → Bảo mật → Mã PIN khi xóa** để đặt mã PIN 4–6 số (có tính năng **Quên PIN** xác thực lại tài khoản Google). Mỗi khi xóa công trình hoặc xóa dữ liệu quan trọng, ứng dụng sẽ yêu cầu nhập PIN để chống xóa nhầm.
+- **Mã hóa luồng dữ liệu chuẩn `CTS2`:** Toàn bộ ảnh, video, bản vẽ, chú thích vector và ảnh hóa đơn chia sẻ được mã hóa AES-256-GCM chuẩn `CTS2` gắn chặt ngữ cảnh công trình/mục/phiên bản khóa (tương thích ngược 100% với tệp `CTS1` cũ).
 - **Lưu trữ thông tin đăng nhập chuẩn theo hệ điều hành:** Phiên đăng nhập và khóa bảo mật được lưu trong kho bảo mật gốc của từng nền tảng (**Android Keystore**, **Windows DPAPI** `CryptProtectData`, **Apple Keychain**).
+
+## 5. Phòng mất Gmail: Mật khẩu dự phòng, Mã khôi phục 24 ký tự & Đổi Email
+
+Để không bao giờ bị mất quyền truy cập hồ sơ công trình nếu tài khoản Gmail bị khóa hoặc mất quyền kiểm soát, hãy thiết lập sẵn 3 lớp cứu hộ trong **Tài khoản → Cài đặt → Bảo mật**:
+
+1. **Mật khẩu đăng nhập dự phòng:** Tạo mật khẩu gắn trực tiếp với cùng tài khoản (UID) của bạn. Khi mất Gmail, bạn vẫn đăng nhập được bằng `Email + Mật khẩu dự phòng` và bật **Chế độ cứu hộ ngoại tuyến** để xuất toàn bộ công trình ra tệp `.zip`.
+2. **Mã khôi phục tài khoản 24 ký tự:** Tạo và lưu giữ mã khôi phục 24 ký tự phòng khi vừa mất Gmail vừa quên mật khẩu dự phòng. Mã được băm một chiều (`scrypt`) trên máy chủ, khóa chống dò sau 5 lần nhập sai và **tự động xoay sang mã mới ngay sau mỗi lần sử dụng**.
+3. **Đổi email đăng nhập:** Khi đã có mật khẩu dự phòng, bạn có thể chuyển toàn bộ tài khoản sang một **địa chỉ Gmail mới** (xác thực Google ID Token hợp lệ) mà **giữ nguyên 100% công trình, danh sách thành viên, nhóm và gói Pro/Team**.
+
+## 6. Bàn giao quyền Chủ công trình (Owner Handover) & Xóa tài khoản
+
+- **Bàn giao quyền Chủ:** Khi đổi nhân sự phụ trách hoặc trước khi xóa tài khoản, Chủ công trình có thể mở **Thành viên → menu `⋮` trên thành viên nhận → Chuyển quyền chủ công trình**. Hệ thống tự động chuyển quyền sở hữu kèm toàn bộ tệp đám mây và hạn mức lưu trữ (hỗ trợ tự động nối vòng và nút **Tiếp tục bàn giao** cho các công trình hàng nghìn tệp).
+- **Xóa tài khoản an toàn:** Vào **Cài đặt → Bảo mật → Xóa tài khoản** để xóa sạch dữ liệu công trình, hồ sơ thành viên, dữ liệu khôi phục/hạn mức trên máy chủ và xếp hàng xóa vĩnh viễn tệp trên Cloud R2.

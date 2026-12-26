@@ -1,17 +1,32 @@
 ---
-title: "Create a Team for your crew in 10 minutes"
-description: "Step-by-step illustrated guide with real Google Cloud & Firebase Console screenshots to set up your own free Team-Pro server."
+title: "Team-Pro (5 / 15 / 50 Seats) & High-Speed Cloud Storage"
+description: "Overview of ready-to-use Team-Pro plans (50–500 GB High-Speed Cloud, shared company branding, no server setup required) plus archive reference for legacy BYO Firebase Teams."
 order: 9
 category: "Team-Pro"
 draft: false
 ---
 
-Team-Pro stores your team's project data inside **your own Google Cloud project**. The developer has no access to your data. Google's free tier (Spark) is typically enough for teams of up to 50 members.
+## Ready-to-use Team-Pro — No Manual Server Setup Required
 
-**What you need:**
+**Team-Pro (5 / 15 / 50 seats)** works **right out of the box** on CongTrinhSnap's managed infrastructure with zero Firebase console configuration required:
+
+- **Included High-Speed Cloud Storage (CTS2 encrypted):**
+  - **Team-Pro 5 seats:** **50 GB** High-Speed Cloud storage.
+  - **Team-Pro 15 seats:** **150 GB** High-Speed Cloud storage.
+  - **Team-Pro 50 seats:** **500 GB** High-Speed Cloud storage.
+  - Stackable anytime with standalone **Storage Add-ons (+50 / +200 / +500 GB)**.
+- **Team-wide capabilities:** Every member inside the Team Owner's projects automatically receives ad-free Pro reporting with **shared company branding (logo, 9 fields, signature & stamp)**, **Accountant** warehouse role, **bulk multi-project role assignment**, and **Project Owner Handover**.
+- **30-Day Read-Only Grace:** If Team-Pro expires, all cloud files stay safely readable and exportable (PDF / `.zip`) for **30 days** while you renew or back up.
+
+---
+
+## Appendix (Legacy / Advanced): Self-Hosted BYO Firebase Setup
+
+> **Note:** New self-hosted BYO Firebase setup entries are hidden by default to simplify onboarding. Existing Teams created on their own Firebase projects remain fully supported; the 9-step reference below is preserved for maintaining legacy self-hosted Teams.
+
+**What legacy self-hosted admins need:**
 - A Gmail account (the same Gmail used for Team-Pro / Pro).
-- A computer with a web browser (fastest), plus the **CongTrinhSnap** app open on your phone to use the **Copy** and **Verify** buttons.
-- Takes about **10 minutes**.
+- A computer with a web browser plus the **CongTrinhSnap** app on your phone.
 
 ---
 

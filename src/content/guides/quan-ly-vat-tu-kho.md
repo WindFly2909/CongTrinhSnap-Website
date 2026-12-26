@@ -12,10 +12,11 @@ Mục **Vật tư** giúp quản lý chặt chẽ lượng vật tư vào–ra t
 
 ---
 
-## 1. Bật kho & tạo Danh mục vật tư
+## 1. Bật kho & Danh mục 233 mã vật tư mẫu chuẩn
 
 1. Mở công trình (đã đồng bộ Cloud) → chọn thẻ **Vật tư** → bấm **Bật quản lý vật tư** và chọn chế độ quản lý (*Cấp vật tư*, *Khoán gọn* hoặc *Đơn giản*).
-2. Tại tab **Tồn kho**, bấm **+ Thêm vật tư** để khai báo tên vật tư (ví dụ: *Xi măng PCB40*, *Thép D10*), đơn vị tính gốc (*bao*, *cây*, *m³*), đơn vị quy đổi (nếu có) và ngưỡng cảnh báo sắp hết hàng.
+2. Nạp nhanh từ bộ **233 mã vật tư xây dựng mẫu** có sẵn (Xi măng, Thép, Cát đá, Gạch, Điện, Nước, Bảo hộ...) hoặc bấm **+ Thêm vật tư** để khai báo tên vật tư, đơn vị tính gốc (*bao*, *cây*, *m³*), đơn vị quy đổi chính xác tuyệt đối và ngưỡng cảnh báo sắp hết hàng.
+3. **Danh mục lớn (>2.000 mã):** Hỗ trợ phân trang con trỏ và sắp xếp nền cho các công trình quy mô lớn trên gói Pro / Team-Pro mà không bị cắt dữ liệu.
 
 ## 2. Các loại phiếu thao tác nhanh
 
@@ -25,11 +26,11 @@ Mục **Vật tư** giúp quản lý chặt chẽ lượng vật tư vào–ra t
 - **Trả kho / Điều chuyển:** Trả lại vật tư/thiết bị thừa về kho, hoặc điều chuyển thiết bị/vật tư sang một công trình khác của bạn.
 - **Đề nghị mua:** Tổ trưởng / Giám sát gửi yêu cầu mua vật tư để Chủ công trình hoặc Kế toán duyệt và chuyển nhanh thành phiếu Nhập.
 
-## 3. Kiểm kê, Khóa kỳ & Phân quyền kho
+## 3. Kiểm kê đối chiếu máy chủ, Khóa kỳ & Phân quyền kho
 
-- **Kiểm kê tồn kho:** Nhập số lượng đếm thực tế ngoài bãi → hệ thống tự đối chiếu số sổ sách, báo chênh lệch và lập phiếu điều chỉnh tồn kho.
+- **Kiểm kê tồn kho:** Nhập số lượng đếm thực tế ngoài bãi → hệ thống tải đủ toàn bộ danh mục (kể cả >2.000 mã), đối chiếu trực tiếp số tồn hiện hành trên máy chủ trước khi chốt và lập phiếu điều chỉnh chênh lệch.
 - **Khóa sổ theo tháng:** Chủ công trình có thể khóa kỳ kế toán các tháng cũ để ngăn chỉnh sửa nhầm số liệu đã chốt.
-- **Phân quyền kho (`Cài đặt → Phân quyền vật tư`):** Chủ công trình gán vai trò **Thủ kho (Keeper)** và **Kế toán (Accountant)**, đồng thời kiểm soát ai được xem/nhập đơn giá.
+- **Phân quyền kho (`Cài đặt → Phân quyền vật tư` hoặc màn Phân quyền thành viên thống nhất):** Chủ công trình gán vai trò **Thủ kho (Keeper)** và **Kế toán (Accountant)** (gói Team-Pro), kiểm soát ai được xem/nhập đơn giá và ảnh hóa đơn. Thành viên vai trò **Chỉ xem (`VIEWER`)** bị chặn hoàn toàn không truy cập được phân hệ Vật tư.
 
 ## 4. Báo cáo Xuất – Nhập – Tồn & Giá vốn
 

@@ -21,13 +21,20 @@ Keep field teams and office managers aligned in real time: photos taken on site 
    - **Batch QR Invite:** Generate a reusable QR invite for onboarding multiple crew members into a project or specific Work Group.
 3. Invited teammates open the **Inbox (Invitations)** icon in the top-right corner of the Home screen to **Accept** or **Decline**. Owners can **Resend** or **Cancel** pending invitations anytime.
 
-## 2. Core project roles & specialized permissions
+## 2. Unified Member Roles & Bulk Multi-Project Assignment
+
+Tap any collaborator in the **Members** screen to open the **Unified Member Role & Permissions Config** screen with clear role presets and a live permission summary:
 
 | Role | Key permissions |
 |---|---|
-| **Owner** | Full control: add/edit/delete all items, manage members, configure Finance & Materials Inventory, restore from Trash, and delete projects. |
-| **Member** | Capture/import photos, add drawings, write notes, and edit/hide their own items. Owners can also grant **Accountant**, **Storekeeper**, **Team Leader**, **Supervisor**, or **Can-share** rights. |
-| **Viewer** | Ideal for clients and stakeholders: view photos, drawings, shared notes, and export reports; **cannot add/delete items**, edit annotations, or access internal Project Finance. |
+| **Owner** | Full control: add/edit/delete all items, manage members, configure Finance & Materials Inventory, restore from Trash, **Transfer ownership**, and delete projects. |
+| **Supervisor** | Views all WorkGroups, grades QC (following the Owner's Pro/Team plan), reviews/restores hidden items, and assigns regular members to WorkGroups (cannot self-escalate or modify Owners/peer Supervisors). |
+| **Group Leader** | Manages their assigned WorkGroup: logs Labor attendance, proposes QC statuses, and reviews/restores hidden photos, videos, and drawings within their group. |
+| **Member** | Captures/imports photos, adds drawings, and writes notes in assigned groups; can also receive **View-Only group access (`wgViewers`)** to view and **Copy** media/drawings to writable groups, plus **Storekeeper / Accountant / Finance Manager** rights. |
+| **Client · View-Only (Viewer)** | Strictly views project progress (photos, videos, drawings, shared notes) and exports reports; cannot add/delete or edit annotations, and is **completely blocked from Labor, Inventory, and internal Finance**. |
+
+- **Bulk multi-project role assignment:** Owners can configure a teammate's project role, WorkGroups, Inventory, and Finance permissions across multiple projects in a single screen.
+- **Project Owner Handover:** Open **Members → `⋮` on a teammate → Transfer ownership** to hand over full project ownership together with all cloud files and storage quota (automatically resumes across batches for large projects).
 
 ## 3. Work Groups & QC Photo Inspection
 
@@ -42,7 +49,7 @@ Keep field teams and office managers aligned in real time: photos taken on site 
 - On large sites with thousands of photos across multiple crews, enable **Download only my group's photos** inside Work Group settings so your device only fetches media relevant to your crew.
 - Need to free up phone storage? Use **Clear other groups' cache** — the app safely purges local cached photos/videos from unrelated groups in the background **without touching original cloud files**.
 
-## 5. AES-256 Encryption & automatic key rotation on member removal
+## 5. CTS2 Encryption & automatic key rotation on member removal
 
-- Photos, videos, and drawings in shared projects are **encrypted with AES-256-GCM on-device** before uploading to the uploader's own Google Drive; metadata syncs in real time via Firestore and queues offline automatically until signal returns.
-- Whenever a member is **removed** from a project, the project's encryption key is **automatically rotated** so former members cannot decrypt newly added files.
+- Photos, videos, drawings, vector markups, and finance receipts in shared projects use **CTS2 context-bound AES-256-GCM encryption on-device** before uploading to Google Drive or High-Speed Cloud storage, queuing offline automatically whenever jobsite signal drops.
+- Whenever a member is **removed** from a project, their Inventory, Finance, and WorkGroup roles are cleaned up and the project's encryption key is **automatically rotated** so former members cannot decrypt newly added files.
