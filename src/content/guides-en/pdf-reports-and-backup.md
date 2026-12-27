@@ -1,6 +1,6 @@
 ---
 title: "PDF Report Center (6 Types), Branding, Direct Print & .zip Backup"
-description: "Build 6 specialized PDF reports using Corporate or Technical Dossier templates with company logo, digital signatures, live zoom preview, direct printing, and .zip backups."
+description: "Build 6 specialized PDF reports using Corporate or Technical Dossier templates with company logo, signature images, live zoom preview, direct printing, and .zip backups."
 order: 7
 category: "Reports"
 draft: false
@@ -27,9 +27,9 @@ Open a project → tap the project info card (or **`⋮` → Report Center**) to
 
 - **Corporate template:** Clean modern cover and accent header tailored for weekly/monthly client updates.
 - **Technical Dossier template:** Formal engineering dossier format featuring official header blocks, drawing title block styling, table of contents, and **3–4 sign-off columns**.
-- **Company Branding, Digital Signature & Stamp (Pro / Team):**
+- **Company Branding, Signature Image & Stamp (Pro / Team):**
   - Configure under **Account → Pro Settings → Report Branding** (or *Report setup* right inside Report Center).
-  - Add your **Company name**, **Address**, **Phone**, **Logo**, **Digital signature**, and **Company stamp** to embed them automatically on every generated report.
+  - Add your **Company name**, **Address**, **Phone**, **Logo**, **Signature image**, and **Company stamp** to embed them automatically on every generated report.
 - **Save as template (Preset):** Save your favorite date range, layout, and template combination so repeat reports take a single tap.
 
 ## 3. Live zoom preview, Share & Direct Print

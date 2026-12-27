@@ -1,0 +1,82 @@
+---
+const { en } = Astro.props;
+const t = (vi:string,eng:string)=> en ? eng : vi;
+const modes = en ? ["GPS photos","Drawing pins","PDF report","Costs"] : ["Ảnh GPS","Ghim bản vẽ","Báo cáo PDF","Chi phí"];
+const locations = [
+  ["steel", t("Khung thép","Steel frame"),t("Đạt","Passed"),22,30],
+  ["wall",t("Tường gạch","Brickwork"),t("Lỗi","Issue"),75,35],
+  ["floor",t("Sàn bê tông","Concrete slab"),t("Chờ xử lý","Pending"),50,72]
+];
+const measures = en ? ["Materials","Labor","Revenue & profit"] : ["Vật tư","Nhân công","Doanh thu và lợi nhuận"];
+---
+<section class="section section-navy" id="demo">
+ <div class="container">
+   <div class="section-heading">
+     <span class="eyebrow eyebrow-dark">{t("Công trình mẫu · Skyline","Sample project · Skyline")}</span>
+     <h2>{t("Thử một ngày ở công trường","Try a day on site")}</h2>
+     <p>{t("Tương tác với ảnh, bản vẽ và số liệu minh họa ngay trên trang.","Explore sample photos, drawings and cost data right here.")}</p>
+   </div>
+   <div class="lab">
+     <div class="demo-options" role="group" aria-label={t("Chọn nội dung demo","Demo mode")}>
+       {modes.map((label,i)=><button type="button" aria-pressed={i?"false":"true"}><small aria-hidden="true">0{i+1}</small>{label}</button>)}
+     </div>
+     <div class="lab-page">
+       <div class="compare-photo">
+         <div class="stamped">
+           <img src="/images/logo-mark.svg" alt="" width="44" height="44"/>
+           <div><b>Skyline · A01</b><br/>07/12/2026 · 09:15<br/>10.77° N · 106.68° E</div>
+           <svg viewBox="0 0 180 110" aria-hidden="true"><g stroke="#ff762d" stroke-width="5" fill="none"><path d="M12 10L90 54M90 35V54H70"/><ellipse cx="126" cy="75" rx="42" ry="30"/></g></svg>
+         </div>
+         <span class="divider" aria-hidden="true"></span>
+         <input type="range" min="0" max="100" value="46" aria-label={t("So sánh ảnh trước và sau đóng dấu","Compare original and stamped photo")}/>
+       </div>
+       <p>{t("Kéo vạch sang trái để hiện dấu GPS và chú thích.","Drag left to reveal the GPS stamp and annotations.")}</p>
+     </div>
+     <div class="lab-page" hidden>
+       <div class="drawing-demo">
+         <div class="plan-window">
+           <div class="floorplan">
+             <svg viewBox="0 0 540 320" role="img" aria-label={t("Mặt bằng minh họa","Sample floor plan")}>
+               <defs><pattern id="graph" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#ffffff20"/></pattern></defs>
+               <rect width="540" height="320" fill="url(#graph)"/>
+               <g fill="none" stroke="#b6defa" stroke-width="4"><path d="M40 46H500V274H313M244 274H40ZM42 170H130M180 170H344M390 170H498M270 48V170M168 171V272M405 171V272"/>
+               <path stroke-width="1.4" d="M40 34V13M500 34V13M40 23H230M310 23H500M24 46V274M14 46H34M14 274H34M130 170V120A50 50 0 0 1 180 170M390 170V124A46 46 0 0 0 344 170M244 274V205A69 69 0 0 1 313 274M420 185H485V260H420ZM420 197H485M420 209H485M420 221H485M420 233H485M420 245H485"/></g>
+               <g fill="#97caff" font-size="14" text-anchor="middle"><text x="270" y="28">12 000</text><text x="98" y="245">A-01</text><text x="323" y="95">B-02</text></g>
+             </svg>
+             {locations.map(([,label,,x,y],i)=><button type="button" class="pin" style={'left:'+x+'%;top:'+y+'%'} aria-label={String(label)} aria-pressed={i?"false":"true"}>{i+1}</button>)}
+           </div>
+         </div>
+         <aside>
+           {locations.map(([src,label,status],i)=><div class="pin-info" hidden={i!==0}><img src={'/demo/'+src+'.webp'} width="156" height="115" alt={String(label)} loading="lazy"/><strong>{label}</strong><span>QC · {status}</span></div>)}
+           <div class="zoom-tools">{[0,1,2].map((i)=><button type="button" aria-label={[t("Thu nhỏ","Zoom out"),t("Đặt lại","Reset zoom"),t("Phóng to","Zoom in")][i]}>{["−","1:1","+"][i]}</button>)}</div>
+         </aside>
+       </div>
+       <p>{t("Chọn từng ghim để xem ảnh và kết quả kiểm tra.","Select a pin to inspect its photo and QC result.")}</p>
+     </div>
+     <div class="lab-page" hidden>
+       <div class="report-demo">
+        <div>
+         <label>01 · {t("Chọn ảnh","Photo")}<select id="sample-photo">{locations.map(([src,label])=><option value={src}>{label}</option>)}</select></label>
+         <label>02 · {t("Mẫu trình bày","Layout")}<select id="sample-layout"><option>{t("Doanh nghiệp","Corporate")}</option><option>{t("Hồ sơ kỹ thuật","Technical")}</option></select></label>
+         <label><input type="checkbox" id="sample-logo" checked/> 03 · {t("Thêm logo","Add logo")}</label>
+         <button type="button" class="button" id="print-report">{t("In / Lưu PDF","Print / Save PDF")}</button>
+         <a class="example-pdf" target="_blank" rel="noopener" href={en?"/demo/sample-en.pdf":"/demo/sample-vi.pdf"}>{t("Xem PDF mẫu","Open sample PDF")}</a>
+        </div>
+        <article id="paper">
+          <header><img src="/images/logo-mark.svg" alt="CongTrinhSnap" width="34" height="34"/> Skyline · 07/12/2026</header>
+          <h3>{t("Báo cáo hình ảnh","Photo report")}</h3>
+          <img src="/demo/steel.webp" alt="" width="156" height="115" loading="lazy"/>
+          <strong>{locations[0][1]}</strong>
+          <footer>{t("Dữ liệu mẫu","Sample data")} · {t("Người lập","Prepared by")} __________</footer>
+        </article>
+       </div>
+     </div>
+     <div class="lab-page" hidden>
+       <label class="metric-picker">{t("Theo dõi theo tháng","Monthly view")}<select id="metric">{measures.map((label)=><option>{label}</option>)}</select></label>
+       <p class="chart-key" hidden><b style="color:#1565d8">{t("Doanh thu","Revenue")}</b> / <b style="color:#047857">{t("Lợi nhuận","Profit")}</b></p>
+       <div class="bars" aria-live="polite"></div>
+       <p>{t("Đơn vị tính bằng triệu đồng · Số liệu minh họa","Millions of VND · Sample data")}</p>
+     </div>
+   </div>
+ </div>
+</section>

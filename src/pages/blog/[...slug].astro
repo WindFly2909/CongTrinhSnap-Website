@@ -8,6 +8,7 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
+const related = (await getCollection("blog", ({data,id})=>!data.draft && id!==post.id)).slice(0,2);
 const { Content } = await render(post);
 ---
 <BaseLayout lang="vi" title={post.data.seoTitle ?? `${post.data.title} | CongTrinhSnap`} description={post.data.seoDescription ?? post.data.description} image={post.data.thumbnail}>
@@ -29,6 +30,9 @@ const { Content } = await render(post);
     </section>
     <article class="prose">
       <Content />
+      {related.length>0 && <aside class="related"><h2>Đọc tiếp</h2>
+        {related.map(other=><a href={"/blog/"+other.id}>{other.data.title}</a>)}
+      </aside>}
       <div style="margin-top:42px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
         <a class="button button-ghost" href="/blog">← Tất cả bài viết</a>
         <a class="button" href="/guides">Xem hướng dẫn chi tiết</a>

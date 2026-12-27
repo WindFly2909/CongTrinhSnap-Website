@@ -26,7 +26,11 @@ const faqs = (await getCollection("faq")).sort((a, b) => a.data.order - b.data.o
       <div class="container" style="max-width:860px">
         <div style="margin-bottom:44px" data-reveal>
           <h2 style="color:var(--navy-950);margin-bottom:16px">Câu hỏi thường gặp</h2>
-          {faqs.length ? (
+          <div class="container search-tools" hidden>
+        <input type="search" class="search-box" placeholder="Tìm câu hỏi, ví dụ sao lưu" aria-label="Tìm câu hỏi, ví dụ sao lưu"/>
+        <span role="status"></span>
+      </div>
+      {faqs.length ? (
             faqs.map((item) => (
               <details class="faq-item">
                 <summary>
@@ -46,7 +50,7 @@ const faqs = (await getCollection("faq")).sort((a, b) => a.data.order - b.data.o
           <div class="content-card">
             <div class="feature-icon"><Icon name="users" size={22} /></div>
             <h3>Liên hệ hỗ trợ trực tiếp</h3>
-            <p style="margin-bottom:8px">Email: <a href={"mailto:" + legal.supportEmail} style="color:var(--blue-600);font-weight:700">{legal.supportEmail}</a></p>
+            <p style="margin-bottom:8px">Email: <a href={"mailto:" + legal.supportEmail} style="color:var(--blue-600);font-weight:700">{legal.supportEmail}</a></p><button type="button" class="copy-mail button button-ghost" data-email={legal.supportEmail} hidden>Sao chép email</button>
             <p style="margin-bottom:10px">Địa chỉ: {legal.legalAddress}</p>
             <p class="muted" style="font-size:0.86rem;margin:0">
               Khi gửi yêu cầu, vui lòng nêu rõ thiết bị (Android / Windows / iOS), phiên bản ứng dụng và mô tả ngắn sự cố. Không gửi mật khẩu, mã OTP hoặc mã khôi phục két ghi chú.

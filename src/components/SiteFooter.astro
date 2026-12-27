@@ -1,4 +1,6 @@
 ---
+import release from "../content/site/app-release.json";
+const ready = !!release.apkUrl.trim();
 import { legal } from "../data/legal";
 const isEnglish = Astro.url.pathname === "/en" || Astro.url.pathname.startsWith("/en/");
 ---
@@ -15,9 +17,9 @@ const isEnglish = Astro.url.pathname === "/en" || Astro.url.pathname.startsWith(
           : "Nền tảng quản lý công trình toàn diện: ảnh hiện trường đóng dấu GPS, bản vẽ PDF/DXF tích hợp AI, báo cáo PDF tự động, vật tư kho, tài chính và cộng tác nhóm mã hóa."}
       </p>
       <div class="hero-platforms" style="margin-top:8px">
-        <span class="platform-chip">Android</span>
-        <span class="platform-chip">Windows MSIX</span>
-        <span class="platform-chip">iOS</span>
+        <span class="platform-chip">Android{!ready && (isEnglish?" · Coming soon":" · Sắp ra mắt")}</span>
+        <span class="platform-chip">Windows · {isEnglish?"Coming soon":"Sắp ra mắt"}</span>
+        <span class="platform-chip">iOS · {isEnglish?"Coming soon":"Sắp ra mắt"}</span>
       </div>
     </div>
 
@@ -25,7 +27,7 @@ const isEnglish = Astro.url.pathname === "/en" || Astro.url.pathname.startsWith(
       <strong>{isEnglish ? "Product" : "Sản phẩm"}</strong>
       <a href={isEnglish ? "/en/features" : "/features"}>{isEnglish ? "All features" : "Tất cả tính năng"}</a>
       <a href={isEnglish ? "/en/pricing" : "/pricing"}>{isEnglish ? "Free, Pro & Team-Pro" : "Gói Free, Pro & Team-Pro"}</a>
-      <a href={isEnglish ? "/en/download" : "/download"}>{isEnglish ? "Download app" : "Tải ứng dụng"}</a>
+      <a href={isEnglish ? "/en/download" : "/download"}>{ready ? (isEnglish ? "Get the app" : "Tải ứng dụng") : (isEnglish ? "Releases" : "Bản phát hành")}</a>
       <a href={isEnglish ? "/en/guides/create-a-team" : "/guides/tao-team"}>{isEnglish ? "Team-Pro setup" : "Hướng dẫn tạo Team"}</a>
     </div>
 

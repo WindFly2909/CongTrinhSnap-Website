@@ -21,7 +21,7 @@ Mục **Bản vẽ** giúp kỹ sư hiện trường mang theo toàn bộ hồ s
    - **Bản vẽ CAD định dạng DXF** (mở trực tiếp bằng trình xem DXF tích hợp, không cần cài thêm phần mềm CAD).
 3. **Phân loại bộ môn & Cách ly theo Nhóm thi công (`GROUP_ONLY`):** Gán bản vẽ vào đúng bộ môn (*Kiến trúc*, *Kết cấu*, *Điện*, *Nước*...) và Nhóm thi công để từng tổ đội chỉ thấy bản vẽ thuộc phạm vi mình phụ trách. Giám sát và Nhóm trưởng có quyền duyệt/khôi phục các bản vẽ bị ẩn trong nhóm mình.
 4. **Sao chép bản vẽ sang nhóm khác:** Khi cần chuyển bản vẽ từ nhóm thiết kế/chung sang tổ đội thi công, chọn **Copy sang nhóm** — ứng dụng tự động tạo bản sao độc lập (mã hóa `CTS2`), mang theo toàn bộ nét vẽ/ghim lỗi và nhân bản luôn các ảnh đã ghim vào nhóm đích để đội thi công mở xem đầy đủ.
-5. Mọi bản vẽ và điểm ghim được mã hóa đầu-cuối (`CTS2`) và đồng bộ tự động qua Cloud/Drive cho cả nhóm.
+5. Ứng dụng mã hóa tệp bản vẽ trên thiết bị (`CTS2`) và đồng bộ tự động qua Cloud/Drive cho cả nhóm.
 
 ## 2. Ghim ảnh hiện trường & Đánh dấu lỗi (Pin / Cloud / Mũi tên)
 

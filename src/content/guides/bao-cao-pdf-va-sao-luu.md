@@ -1,6 +1,6 @@
 ---
 title: "Trung tâm Báo cáo PDF (6 loại), Thương hiệu, In ấn & Sao lưu .zip"
-description: "Tạo 6 loại báo cáo PDF chuyên nghiệp với 2 mẫu Doanh nghiệp & Hồ sơ kỹ thuật, gắn logo, chữ ký số, xem trước, in trực tiếp và sao lưu .zip."
+description: "Tạo 6 loại báo cáo PDF chuyên nghiệp với 2 mẫu Doanh nghiệp & Hồ sơ kỹ thuật, gắn logo, hình ảnh chữ ký, xem trước, in trực tiếp và sao lưu .zip."
 order: 7
 category: "Báo cáo"
 draft: false
@@ -23,13 +23,13 @@ Mở công trình → bấm vào thẻ thông tin công trình (hoặc menu **`�
 5. **Kiểm soát chất lượng (QC):** Thống kê tỷ lệ Đạt / Chưa đạt / Chụp lại, hiển thị rõ cặp **ảnh lỗi gốc – ảnh chụp lại khắc phục** theo từng nhóm thi công.
 6. **Báo cáo vật tư kho:** Xuất bảng tổng hợp **Nhập – Xuất – Tồn**, bảng cấp phát thực tế theo từng tổ đội và lịch sử phiếu kho.
 
-## 2. Hai mẫu trình bày & Thiết lập thương hiệu, chữ ký số
+## 2. Hai mẫu trình bày & Thiết lập thương hiệu, hình ảnh chữ ký
 
 - **Mẫu Doanh nghiệp (Corporate):** Thiết kế bìa hiện đại, màu sắc đồng bộ thương hiệu công ty, phù hợp gửi báo cáo tiến độ tuần/tháng cho khách hàng.
 - **Mẫu Hồ sơ kỹ thuật (Technical Dossier):** Bố cục chuẩn văn bản công trình có **Quốc hiệu – Tiêu ngữ**, khung tên kỹ thuật, mục lục trang và khối **3–4 cột ký xác nhận**.
-- **Thương hiệu công ty, Chữ ký số & Con dấu (Pro / Team):**
+- **Thương hiệu công ty, Hình ảnh chữ ký & Con dấu (Pro / Team):**
   - Vào **Tài khoản → Thiết lập Pro → Thương hiệu báo cáo** (hoặc mục *Thiết lập báo cáo* ngay trong Trung tâm Báo cáo).
-  - Nhập **Tên công ty**, **Địa chỉ**, **Số điện thoại**, tải lên **Logo công ty**, **Chữ ký số** và **Con dấu** để tự động đóng vào trang bìa và khung ký cuối báo cáo.
+  - Nhập **Tên công ty**, **Địa chỉ**, **Số điện thoại**, tải lên **Logo công ty**, **Hình ảnh chữ ký** và **Con dấu** để tự động đóng vào trang bìa và khung ký cuối báo cáo.
 - **Lưu làm mẫu (Preset):** Lưu lại bộ cấu hình báo cáo hay dùng (khoảng thời gian, số ảnh/trang, mẫu hiển thị) để lần sau xuất lại trong 1 chạm.
 
 ## 3. Xem trước phóng to, Chia sẻ & In trực tiếp

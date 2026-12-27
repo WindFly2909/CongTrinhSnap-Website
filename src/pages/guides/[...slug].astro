@@ -8,7 +8,7 @@ export async function getStaticPaths() {
   return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
 }
 const { guide } = Astro.props;
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
 ---
 <BaseLayout lang="vi" title={`${guide.data.title} | CongTrinhSnap`} description={guide.data.description}>
   <SiteHeader />
@@ -26,13 +26,19 @@ const { Content } = await render(guide);
         <p>{guide.data.description}</p>
       </div>
     </section>
+    <div class="container reading">
+    <nav class="toc" aria-label="Mục lục">
+      <strong>Trong bài này</strong>
+      {headings.filter(h=>h.depth===2).map(h=><a href={"#"+h.slug}>{h.text}</a>)}
+    </nav>
     <article class="prose">
       <Content />
       <div style="margin-top:42px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
         <a class="button button-ghost" href="/guides">← Tất cả bài hướng dẫn</a>
-        <a class="button" href="/download">Tải ứng dụng CongTrinhSnap</a>
+        <a class="button" href="/download">Xem bản phát hành</a>
       </div>
     </article>
+    </div>
   </main>
   <SiteFooter />
 </BaseLayout>

@@ -35,7 +35,7 @@ Spot a missing rebar tie, misplaced conduit sleeve, or damp wall? Tap **Annotate
 
 ## Step 5: Generate client-ready PDF reports & reuse Presets
 
-Open **Report Center**, pick **Photo report**, **Quality Control**, or **Project dossier**, choose between **Corporate** or **Technical Dossier** templates (complete with company logo, digital signature, stamp, and sign-off blocks), preview pages live, and share or print directly.
+Open **Report Center**, pick **Photo report**, **Quality Control**, or **Project dossier**, choose between **Corporate** or **Technical Dossier** templates (complete with company logo, signature image, stamp, and sign-off blocks), preview pages live, and share or print directly.
 
 ![Multi-page PDF report preview inside CongTrinhSnap](/images/showcase-en/app-pdf-preview.png)
 

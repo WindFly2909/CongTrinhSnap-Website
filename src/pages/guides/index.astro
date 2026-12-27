@@ -17,10 +17,14 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort((
       </div>
     </section>
     <section class="section">
+      <div class="container search-tools" hidden>
+        <input type="search" class="search-box" placeholder="Tìm hướng dẫn, ví dụ chấm công" aria-label="Tìm hướng dẫn, ví dụ chấm công"/>
+        <span role="status"></span>
+      </div>
       <div class="container card-grid">
         {guides.length ? (
           guides.map((guide, idx) => (
-            <a class="content-card" href={`/guides/${guide.id}`} data-reveal data-delay={String((idx % 3) + 1)}>
+            <a class="content-card" data-search={guide.body} href={`/guides/${guide.id}`} data-reveal data-delay={String((idx % 3) + 1)}>
               <span class="eyebrow">{guide.data.category}</span>
               <h2 style="font-size:1.18rem;margin:14px 0 8px">{guide.data.title}</h2>
               <p style="font-size:0.92rem;margin:0 0 14px">{guide.data.description}</p>

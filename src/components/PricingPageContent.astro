@@ -13,7 +13,7 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow eyebrow-dark">{en ? "Plans & Team-Pro" : "Lựa chọn gói sử dụng"}</span>
-    <h1>{en ? "Flexible plans for solo engineers & construction firms" : "Linh hoạt từ kỹ sư cá nhân đến doanh nghiệp xây dựng"}</h1>
+    <h1>{en ? "Flexible plans for solo engineers & construction firms" : "Chọn gói cho cá nhân hoặc đội thi công"}</h1>
     <p>
       {en
         ? "Start free with 10 projects and earn Tokens whenever you need extra flexibility, or upgrade to Pro / Team-Pro for unlimited scale."
@@ -24,6 +24,7 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
 
 <section class="section">
   <div class="container">
+    <p class="plan-note">{en?"Prices appear in your local currency inside the app before purchase.":"Giá theo khu vực sẽ hiển thị trong ứng dụng trước khi bạn xác nhận mua."}</p>
     <div class="price-grid-3">
       <article class="price-card" data-reveal>
         <span class="eyebrow">{en ? "Start Free" : "Khởi đầu miễn phí"}</span>
@@ -40,12 +41,16 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
           <li>{en ? "CTS2 encrypted sync on your Google Drive (+ optional Cloud Add-ons)" : "Đồng bộ mã hóa CTS2 qua Google Drive của bạn (+ mua thêm Add-on Cloud)"}</li>
           <li>{en ? "Custom header cover photo (2 Tokens/change, reset free)" : "Đổi ảnh bìa đầu trang (2 Token/lần, khôi phục miễn phí)"}</li>
         </ul>
-        <a class="button button-ghost" href={`${prefix}/download`}>{en ? "Start Free" : "Bắt đầu miễn phí"}</a>
+        <a class="button button-ghost" href={`${prefix}/download`}>{en ? "Check availability" : "Xem bản phát hành"}</a>
       </article>
 
       <article class="price-card featured" data-reveal data-delay="1">
         <span class="eyebrow eyebrow-amber">{en ? "Most Popular" : "Phổ biến nhất"}</span>
         <h2>Pro</h2>
+        <label class="plan-option">{en?"Billing period":"Kỳ sử dụng"}
+          <select><option value="10">{en?"Monthly":"Theo tháng"}</option><option value="20">{en?"Annual":"Theo năm"}</option></select>
+          <output aria-live="polite">10 GB Cloud</output>
+        </label>
         <p class="muted">
           {en
             ? "Built for site managers, supervisors, and contractors handling many concurrent projects without limits or ads."
@@ -58,12 +63,16 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
           <li>{en ? "Unlimited PDF reports with custom logo, signature & stamp + ad-free" : "Xuất PDF không giới hạn kèm logo, chữ ký & con dấu + không quảng cáo"}</li>
           <li>{en ? "4-tier Project Archive, Snapshots & up to 2 simultaneous devices" : "Lưu trữ 4 tầng, Snapshot định kỳ & dùng song song 2 thiết bị"}</li>
         </ul>
-        <a class="button" href={`${prefix}/download`}>{en ? "Upgrade inside the app" : "Nâng cấp trong ứng dụng"}</a>
+        <a class="button" href="#compare">{en ? "Compare benefits" : "So sánh quyền lợi"}</a>
       </article>
 
       <article class="price-card team-card" data-reveal data-delay="2">
         <span class="eyebrow eyebrow-dark">{en ? "Enterprise & Teams" : "Đội nhóm & Doanh nghiệp"}</span>
         <h2>Team-Pro</h2>
+        <label class="plan-option">{en?"Team size":"Quy mô đội"}
+          <select>{[5,15,50].map(n=><option value={n*10}>{n} {en?"seats":"thành viên"}</option>)}</select>
+          <output aria-live="polite">50 GB Cloud</output>
+        </label>
         <p class="muted">
           {en
             ? "Ready out of the box for construction companies & crews with 5, 15, or 50 seats, high-speed Cloud storage, and unified company branding — no manual server setup needed."
@@ -137,6 +146,9 @@ const rows = en ? COMPARE_EN : COMPARE_VI;
       <h2>{en ? "Feature comparison" : "Bảng so sánh quyền lợi"}</h2>
     </div>
 
+    <div class="small-comparison" id="compare">
+      <label>{en?"Compare Free with":"So sánh Free với"} <select><option>Pro</option><option>Team-Pro</option></select></label>
+    </div>
     <div class="table-wrap" data-reveal>
       <table class="compare-table">
         <thead>

@@ -1,0 +1,53 @@
+---
+import Icon from "./Icon.astro";
+import release from "../content/site/app-release.json";
+const { en } = Astro.props;
+const text = (vi:string,eng:string) => en ? eng : vi;
+const path = en ? "/images/showcase-en/" : "/images/showcase/";
+const scenes = [
+  ["home", text("Chọn công trình","Select a project")],
+  ["detail", text("Chụp ảnh hiện trường","Capture site photos")],
+  ["stamp", text("Đóng dấu GPS","Add a GPS stamp")],
+  ["dxf", text("Ghim lỗi lên bản vẽ","Pin a drawing issue")],
+  ["pdf-preview", text("Xuất báo cáo PDF","Export a PDF report")]
+];
+const ready = !!release.apkUrl.trim();
+---
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="intro">
+      <span class="eyebrow eyebrow-dark"><span class="pill-dot"></span>{text("Dành cho đội ngũ thi công","For construction teams")}</span>
+      <h1><span>{text("Quản lý công trình.","Manage your projects.")}</span> <span class="text-gradient">{text("Từ hiện trường đến bàn giao.","From site to handover.")}</span></h1>
+      <p class="hero-copy">{text("Chụp ảnh, đánh dấu bản vẽ, quản lý vật tư, nhân công và chi phí trong một ứng dụng. Ghi nhận tại hiện trường ngay cả khi mất mạng.","Capture photos, mark up plans and manage materials, crews and costs in one place. Keep recording on site even when offline.")}</p>
+      <div class="hero-actions">
+        <a class="button button-accent" href={ready ? (en ? "/en/download":"/download") : "#tour"}>
+          {ready ? text("Tải ứng dụng","Get the app") : text("Khám phá ứng dụng","Explore the app")} <Icon name="arrow-right" size={18}/>
+        </a>
+        <a class="button button-hero-ghost" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8L3 15Z"/></svg>{text("Thử demo","Try the demo")}</a>
+      </div>
+      <p class="hero-note">{text("Miễn phí 10 công trình · 16 ngôn ngữ","10 free projects · 16 languages")}</p>
+      <div class="hero-platforms">
+        <a class="platform-chip" href={en?"/en/download":"/download"}><Icon name="smartphone" size={15}/> Android{!ready && text(" · Chờ liên kết"," · Link pending")}</a>
+        <span class="platform-chip"><Icon name="monitor" size={15}/> Windows &amp; iOS · {text("Sắp ra mắt","Coming soon")}</span>
+      </div>
+    </div>
+    <div class="hero-visual" role="group" aria-label={text("Trình diễn ứng dụng","App preview")}>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          {scenes.map(([key,label],i)=>
+            <div class="scene" aria-hidden={i?"true":"false"} inert={i!==0}>
+              {key==="stamp" ? <div class="stamp-example"><small>{text("ẢNH MINH HỌA","SAMPLE PHOTO")}</small>
+                <strong>Skyline · A01</strong><span>07/12/2026 · 09:15<br/>10.77° N · 106.68° E</span></div>
+              : <img src={path.replace("/images/","/preview/")+"app-"+key+".webp"} data-full={path+"app-"+key+".png"} alt={label} width="450" height="800" loading={i?"lazy":"eager"} fetchpriority={i?"auto":"high"}/>}
+            </div>)}
+        </div>
+      </div>
+      <div class="tour-caption"><Icon name="layers" size={19}/><span><small>CONGTRINHSNAP</small><b>{scenes[0][1]}</b></span></div>
+      <div class="scene-control">
+        <button type="button" class="play" aria-label={text("Tạm dừng","Pause")}><span aria-hidden="true"></span></button>
+        {scenes.map(([,label],i)=><button class="dot" type="button" aria-label={label} aria-pressed={i===0?"true":"false"}></button>)}
+      </div>
+    </div>
+  </div>
+</section>

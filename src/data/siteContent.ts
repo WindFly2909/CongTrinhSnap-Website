@@ -80,9 +80,9 @@ export const SHOWCASE_VI: ShowcaseItem[] = [
     description:
       "Tổng hợp ảnh (tự động kéo ảnh HD & chú thích vector), nhật ký, bản vẽ, chất lượng QC và vật tư thành tệp PDF chuyên nghiệp với 2 mẫu Doanh nghiệp & Hồ sơ kỹ thuật.",
     bullets: [
-      "6 mẫu: Tổng quan, Hình ảnh, Nhật ký, Tổng hợp hồ sơ, Chất lượng QC, Vật tư",
+      "6 loại: Tổng quan, Hình ảnh, Nhật ký, Tổng hợp hồ sơ, Chất lượng QC, Vật tư",
       "Tự động bao gồm chú thích ảnh vector & ảnh tải theo nhu cầu",
-      "Gắn logo công ty, chữ ký số, con dấu & 3–4 cột ký xác nhận",
+      "Gắn logo công ty, hình ảnh chữ ký, con dấu & 3–4 cột ký xác nhận",
       "Xem trước bố cục trực tiếp, phóng to mượt & in thẳng qua máy in",
     ],
     image: "/images/showcase/app-pdf-preview.png",
@@ -154,7 +154,7 @@ export const SHOWCASE_VI: ShowcaseItem[] = [
     eyebrow: "Khôi phục mất Gmail & Mã hóa CTS2",
     title: "Phân quyền thống nhất, mã hóa CTS2, cứu hộ mất Gmail & bàn giao chủ",
     description:
-      "Cấu hình vai trò linh hoạt cho từng thành viên trên một hoặc nhiều công trình cùng lúc, mã hóa đầu-cuối CTS2 (AES-256-GCM), phòng rủi ro mất Gmail bằng mật khẩu dự phòng + mã khôi phục 24 ký tự và bàn giao công trình an toàn.",
+      "Cấu hình vai trò linh hoạt cho từng thành viên trên một hoặc nhiều công trình cùng lúc, mã hóa tệp trên thiết bị với CTS2 (AES-256-GCM), phòng rủi ro mất Gmail bằng mật khẩu dự phòng + mã khôi phục 24 ký tự và bàn giao công trình an toàn.",
     bullets: [
       "Màn hình phân quyền thống nhất & gán quyền hàng loạt nhiều công trình",
       "Mật khẩu đăng nhập dự phòng, Mã khôi phục 24 ký tự & Đổi email không mất dữ liệu",
@@ -218,7 +218,7 @@ export const SHOWCASE_EN: ShowcaseItem[] = [
     bullets: [
       "6 types: Overview, Photo, Site Diary, Full Dossier, Quality QC, Materials",
       "Automatically renders non-destructive photo annotations & on-demand HD originals",
-      "Custom company logo, digital signature, stamp & multi-party sign-off",
+      "Custom company logo, signature image, stamp & multi-party sign-off",
       "Interactive pinch-zoom preview, share, save, or print directly",
     ],
     image: "/images/showcase-en/app-pdf-preview.png",

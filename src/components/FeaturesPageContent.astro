@@ -9,6 +9,14 @@ const { lang } = Astro.props;
 const en = lang === "en";
 const prefix = en ? "/en" : "";
 const modules = en ? MODULES_EN : MODULES_VI;
+const screenshots:Record<string,string> = {
+  projects:"home", photos:"detail", drawings:"dxf", reports:"report-center",
+  inventory:"inventory", finance:"finance", labor:"detail", workgroups:"groups",
+  sharing:"settings", vault:"security"
+};
+function shot(id:string, full=false) {
+  return (full?"/images/":"/preview/")+(en?"showcase-en":"showcase")+"/app-"+(screenshots[id]??"home")+(full?".png":".webp");
+}
 
 const filters = en
   ? [
@@ -41,7 +49,7 @@ const filters = en
 
 <section class="section">
   <div class="container">
-    <div class="filter-bar" id="featureFilters" role="tablist" aria-label={en ? "Filter features" : "Lọc nhóm tính năng"}>
+    <div class="filter-bar" id="featureFilters" role="group" aria-label={en ? "Filter features" : "Lọc nhóm tính năng"}>
       {filters.map(([key, label], idx) => (
         <button
           type="button"
@@ -60,6 +68,7 @@ const filters = en
           <div class:list={["feature-icon", m.tone]}>
             <Icon name={m.icon} size={22} />
           </div>
+          <img class="feature-shot" src={shot(m.id)} data-full={shot(m.id,true)} width="900" height="1600" alt={m.title} loading="lazy"/>
           <h3>{m.title}</h3>
           <p>{m.summary}</p>
           <ul class="check-list" style="margin:14px 0 16px">
@@ -79,7 +88,7 @@ const filters = en
   <div class="container split">
     <div data-reveal="left">
       <span class="eyebrow">{en ? "Report Center highlight" : "Điểm nhấn: Trung tâm Báo cáo"}</span>
-      <h2>{en ? "6 specialized report types with one unified layout engine" : "6 mẫu báo cáo chuyên biệt cùng một hệ thống dàn trang chuẩn"}</h2>
+      <h2>{en ? "6 PDF report types · 2 layouts" : "6 loại báo cáo PDF · 2 mẫu trình bày"}</h2>
       <p class="muted">
         {en
           ? "Whether you need a quick daily photo summary, a QC punch-list showing original vs. retaken photos, or a formal Technical Dossier with company stamp and signatures, CongTrinhSnap builds it automatically."
@@ -93,7 +102,7 @@ const filters = en
       <div class="phone-frame phone-light">
         <div class="phone-screen">
           <img
-            src={en ? "/images/showcase-en/app-report-center.png" : "/images/showcase/app-report-center.png"}
+            src={shot("reports")} data-full={shot("reports",true)}
             alt={en ? "CongTrinhSnap Report Center with 6 report types" : "Trung tâm Báo cáo với 6 loại báo cáo trên CongTrinhSnap"}
             loading="lazy"
             width="450"
@@ -137,9 +146,18 @@ const filters = en
           p.classList.toggle("is-active", active);
           p.setAttribute("aria-pressed", String(active));
         });
+        const origins = Array.from(cards, card=>card.getBoundingClientRect());
         cards.forEach((card) => {
           const show = key === "all" || card.getAttribute("data-category") === key;
-          card.style.display = show ? "" : "none";
+          card.hidden = !show;
+          if(show) card.classList.add("is-visible");
+        });
+        if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        cards.forEach((card,i)=>{
+          if(card.hidden)return;
+          const box=card.getBoundingClientRect(), from=origins[i];
+          const x=from.width?from.left-box.left:0, y=from.width?from.top-box.top:12;
+          card.animate([{transform:"translate("+x+"px,"+y+"px)",opacity:from.width?1:0},{transform:"none",opacity:1}],{duration:300,easing:"ease-out"});
         });
       });
     });

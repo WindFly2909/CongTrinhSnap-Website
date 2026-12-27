@@ -14,17 +14,18 @@ const hasRelease = Boolean(release.apkUrl && release.apkUrl.trim().length > 0);
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow eyebrow-dark">{en ? "Multi-Platform App" : "Ứng dụng đa nền tảng"}</span>
-    <h1>{en ? "Get CongTrinhSnap" : "Tải CongTrinhSnap"}</h1>
+    <h1>{en ? "CongTrinhSnap releases" : "Bản phát hành CongTrinhSnap"}</h1>
     <p>
       {en
-        ? "Built for Android smartphones & tablets, Windows Desktop (MSIX), and iOS — with unified cloud sync across up to 2 simultaneous devices on Pro."
-        : "Sẵn sàng cho điện thoại & máy tính bảng Android, máy tính Windows (MSIX) và iOS — đồng bộ dữ liệu liền mạch tối đa 2 thiết bị song song trên gói Pro."}
+        ? "Check release status for Android, Windows and iOS. Pro supports two active devices at once."
+        : "Xem tình trạng phát hành cho Android, Windows và iOS. Gói Pro hỗ trợ tối đa 2 thiết bị cùng lúc."}
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
+    {!hasRelease && <div class="release-links"><a class="button" href={prefix+"/#demo"}>{en?"Try the browser demo":"Thử demo trên web"}</a><a class="button button-ghost" href={prefix+"/support"}>{en?"Contact support":"Liên hệ hỗ trợ"}</a></div>}
     <div class="platform-grid">
       <!-- Android -->
       <article class="platform-card primary-platform" data-reveal>
@@ -42,7 +43,7 @@ const hasRelease = Boolean(release.apkUrl && release.apkUrl.trim().length > 0);
           </a>
         ) : (
           <div class="mini-tag" style="align-self:flex-start;padding:8px 14px;background:var(--blue-50);border-color:var(--blue-100);color:var(--blue-600)">
-            {en ? "Google Play link updating soon" : "Liên kết Google Play đang cập nhật"}
+            {en ? "Google Play link pending" : "Chưa có liên kết tải · Google Play"}
           </div>
         )}
         <div class="platform-meta">
@@ -87,6 +88,13 @@ const hasRelease = Boolean(release.apkUrl && release.apkUrl.trim().length > 0);
       </article>
     </div>
 
+    <div class="release-info">
+      <img width="136" height="136" loading="lazy" src={en?"/demo/qr-en.svg":"/demo/qr-vi.svg"} alt={en?"QR for the official releases page":"QR mở trang phát hành chính thức"}/>
+      <div><h2>{en?"Release history":"Lịch sử phát hành"}</h2>
+        {hasRelease && release.version ? <p><strong>v{release.version} · {release.releaseDate}</strong><br/>{release.changelog}</p> : <p>{en?"No public version listed yet.":"Chưa có phiên bản công khai trên website."}</p>}
+        <small>{en?"Scan to open the official releases page on your phone.":"Quét mã để mở trang phát hành chính thức trên điện thoại."}</small>
+      </div>
+    </div>
     <div class="content-card" style="margin-top:32px;background:var(--amber-50);border-color:#fed7aa" data-reveal>
       <div style="display:flex;gap:16px;align-items:flex-start">
         <div class="feature-icon tone-amber" style="flex-shrink:0"><Icon name="shield" size={22} /></div>
