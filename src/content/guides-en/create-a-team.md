@@ -1,6 +1,6 @@
 ---
 title: "Team-Pro (5 / 15 / 50 Seats) & High-Speed Cloud Storage"
-description: "Overview of ready-to-use Team-Pro plans (50–500 GB High-Speed Cloud, shared company branding, no server setup required) plus archive reference for legacy BYO Firebase Teams."
+description: "Overview of ready-to-use Team-Pro plans (50–500 GB High-Speed Cloud, shared company branding, no server setup required) plus archive reference for legacy Firebase Teams."
 order: 9
 category: "Team-Pro"
 draft: false
@@ -20,9 +20,9 @@ draft: false
 
 ---
 
-## Appendix (Legacy / Advanced): Self-Hosted BYO Firebase Setup
+## Appendix (Legacy / Advanced): Self-Hosted Firebase Setup
 
-> **Note:** New self-hosted BYO Firebase setup entries are hidden by default to simplify onboarding. Existing Teams created on their own Firebase projects remain fully supported; the 9-step reference below is preserved for maintaining legacy self-hosted Teams.
+> **Note:** New self-hosted Firebase setup entries are hidden by default to simplify onboarding. Existing Teams created on their own Firebase projects remain fully supported; the 9-step reference below is preserved for maintaining legacy self-hosted Teams.
 
 **What legacy self-hosted admins need:**
 - A Gmail account (the same Gmail used for Team-Pro / Pro).

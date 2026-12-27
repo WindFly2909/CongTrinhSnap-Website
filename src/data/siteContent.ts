@@ -436,7 +436,7 @@ export const MODULES_VI: FeatureModule[] = [
     points: [
       "Team-Pro 5 / 15 / 50 chỗ ngồi kèm 50 / 150 / 500 GB Cloud tốc độ cao & thương hiệu chung",
       "Mua thêm dung lượng Add-on độc lập (+50 / +200 / +500 GB) cho cả Free, Pro và Team",
-      "Bàn giao quyền Chủ công trình (Owner Handover) kèm tệp & dung lượng; giữ tương thích Team BYO cũ",
+      "Bàn giao quyền Chủ công trình (Owner Handover) kèm tệp & dung lượng; giữ tương thích với các đội đã dùng Firebase riêng từ trước",
     ],
     tags: ["Team-Pro 5/15/50", "Cloud tốc độ cao", "Bàn giao Chủ"],
     guideHref: "/guides/tao-team",

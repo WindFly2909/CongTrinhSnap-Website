@@ -20,9 +20,9 @@ Từ phiên bản mới nhất, **Team-Pro (5 / 15 / 50 chỗ ngồi)** hoạt �
 
 ---
 
-## Phụ lục (Nâng cao / Đội cũ): Thiết lập máy chủ Firebase riêng (BYO)
+## Phụ lục (Nâng cao / Đội cũ): Thiết lập máy chủ Firebase riêng
 
-> **Lưu ý:** Lối vào tạo máy chủ Firebase riêng (BYO) đã được ẩn mặc định với người dùng mới để đơn giản hóa trải nghiệm. Các đội đã thiết lập Team Firebase riêng từ phiên bản trước vẫn được duy trì hoạt động và tương thích đầy đủ; hướng dẫn 9 bước bên dưới được giữ lại để tra cứu bảo trì.
+> **Lưu ý:** Lối vào tạo máy chủ Firebase riêng đã được ẩn mặc định với người dùng mới để đơn giản hóa trải nghiệm. Các đội đã thiết lập Team Firebase riêng từ phiên bản trước vẫn được duy trì hoạt động và tương thích đầy đủ; hướng dẫn 9 bước bên dưới được giữ lại để tra cứu bảo trì.
 
 **Chuẩn bị cho đội quản trị Firebase riêng:**
 - Tài khoản Gmail (cùng Gmail đã đăng ký gói Team-Pro / Pro).
